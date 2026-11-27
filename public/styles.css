@@ -1435,15 +1435,521 @@ body {
   flex-wrap: wrap;
 }
 
+/* ==================== CUSTOM ANIME VIDEO PLAYER (OBP) ==================== */
+.watch-grid.theater-mode {
+  grid-template-columns: 1fr;
+}
+
+.obp-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #020816;
+  overflow: hidden;
+  outline: none;
+  user-select: none;
+}
+
+.obp-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #020816;
+  cursor: pointer;
+}
+
+.obp-video::cue {
+  background: rgba(3, 12, 32, 0.78);
+  color: #f8fafc;
+  font-size: 1.05em;
+  line-height: 1.45;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.obp-top-hud {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  z-index: 6;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(to bottom, rgba(2, 8, 23, 0.84), transparent);
+  transition: opacity 0.25s ease;
+}
+
+.obp-top-info,
+.obp-top-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.obp-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+.obp-source-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f0f9ff;
+}
+
+.obp-proto-badge,
+.obp-quality-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(14, 165, 233, 0.24);
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  color: #e0f2fe;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.obp-mini-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  background: rgba(6, 20, 48, 0.72);
+  color: #e0f2fe;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.obp-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: rgba(3, 10, 26, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #e0f2fe;
+  font-size: 13px;
+}
+
+.obp-center-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 7;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary-grad);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(14, 165, 233, 0.55);
+  transition: transform 0.2s ease;
+}
+
+.obp-center-play:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.obp-center-play svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+  margin-inline-start: 3px;
+}
+
+.obp-skip-btn {
+  position: absolute;
+  bottom: 92px;
+  inset-inline-end: 18px;
+  z-index: 14;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  background: var(--primary-grad);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.45);
+  animation: fadeSlideUp 0.25s ease;
+}
+
+.obp-autonext,
+.obp-error,
+.obp-empty {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(3, 11, 28, 0.90);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: #f0f9ff;
+}
+
+.obp-error-box {
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.obp-error-title,
+.obp-autonext-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.obp-error-msg {
+  margin: 0;
+  font-size: 13px;
+  color: #bae6fd;
+}
+
+.obp-error-actions,
+.obp-autonext-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.obp-shortcuts-pop {
+  position: absolute;
+  top: 46px;
+  inset-inline-end: 14px;
+  z-index: 12;
+  width: 260px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: rgba(5, 16, 40, 0.95);
+  backdrop-filter: blur(14px);
+  color: #e0f2fe;
+  font-size: 12px;
+}
+
+.obp-shortcuts-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.obp-shortcuts-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+}
+
+.obp-controls {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  z-index: 9;
+  padding: 24px 14px 10px;
+  background: linear-gradient(to top, rgba(2, 8, 23, 0.94) 10%, rgba(2, 8, 23, 0.55) 65%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: opacity 0.25s ease;
+}
+
+.obp-shell.is-playing:not(.controls-awake):not(:hover) .obp-controls,
+.obp-shell.is-playing:not(.controls-awake):not(:hover) .obp-top-hud {
+  opacity: 0;
+}
+
+.obp-timeline-wrap {
+  position: relative;
+  height: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.obp-buffer-bar,
+.obp-progress-bar {
+  position: absolute;
+  left: 0;
+  height: 4px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.obp-buffer-bar {
+  background: rgba(148, 197, 255, 0.30);
+  width: 0;
+}
+
+.obp-progress-bar {
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+  width: 0;
+}
+
+.obp-seek {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.16);
+  height: 4px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.obp-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #38bdf8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+}
+
+.obp-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.obp-bar-left,
+.obp-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.obp-ctrl-btn,
+.obp-text-btn {
+  height: 30px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #f0f9ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+.obp-ctrl-btn:hover,
+.obp-text-btn:hover {
+  background: rgba(56, 189, 248, 0.22);
+}
+
+.obp-ctrl-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.obp-vol-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.obp-vol-range {
+  width: 50px;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+.obp-time {
+  font-size: 11px;
+  color: #bae6fd;
+  margin-inline-start: 3px;
+  white-space: nowrap;
+}
+
+.obp-auto-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: #bae6fd;
+  cursor: pointer;
+  padding: 0 3px;
+  white-space: nowrap;
+}
+
+.obp-select {
+  height: 26px;
+  padding: 0 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(125, 211, 252, 0.30);
+  background: rgba(6, 22, 54, 0.85);
+  color: #f0f9ff;
+  font-size: 11px;
+  outline: none;
+  cursor: pointer;
+  max-width: 96px;
+}
+
+/* ==================== SEASON & ADMIN EXTENSIONS ==================== */
+.season-select,
+.mini-select,
+.mini-input,
+.admin-key-input {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 12px;
+  outline: none;
+}
+
+.mini-input {
+  width: 90px;
+}
+
+.admin-top-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-col-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.form-row-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field textarea {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  outline: none;
+  resize: vertical;
+}
+
+.check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.filter-mini-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-badge.online {
+  background: rgba(52, 211, 153, 0.16);
+  color: var(--success);
+}
+
+.status-badge.offline {
+  background: rgba(248, 113, 113, 0.16);
+  color: var(--danger);
+}
+
+.status-badge.unknown {
+  background: var(--accent-soft);
+  color: var(--muted);
+}
+
+.ep-prog-bar {
+  height: 3px;
+  width: 100%;
+  background: rgba(148, 197, 255, 0.18);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.ep-prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 960px) {
   .watch-grid,
   .admin-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card-panel,
+  .watch-main,
+  .player-stage {
+    min-width: 0;
+    max-width: 100%;
   }
 }
 
 @media (max-width: 640px) {
+  .container {
+    padding: 0 12px;
+  }
   .search-form {
     width: 100%;
     order: 3;
@@ -1453,7 +1959,9 @@ body {
     justify-content: space-between;
     flex-wrap: wrap;
   }
-  .form-row-2 {
+  .form-row-2,
+  .form-row-3,
+  .form-row-4 {
     grid-template-columns: 1fr;
   }
   .hero-inner {
@@ -1462,5 +1970,19 @@ body {
   .anime-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
+  }
+  .control-group {
+    flex-wrap: wrap;
+  }
+  .obp-bar-row {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .obp-vol-range,
+  .obp-pip-btn,
+  .obp-rew-btn,
+  .obp-fwd-btn,
+  .obp-auto-toggle {
+    display: none;
   }
 }

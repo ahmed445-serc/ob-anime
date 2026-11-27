@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OB ANIME — منصة الأنمي الحقيقية</title>
-  <meta name="description" content="OB ANIME — منصة أنمي تفاعلية بتصميم أزرق متدرج، مكتبة أنمي حقيقية متجددة تلقائياً، و4 سيرفرات أساسية مشهورة ومجانية مع دعم المترجم والمدبلج." />
+  <title>OB ANIME — منصة بث الأنمي المتكاملة</title>
+  <meta name="description" content="OB ANIME — منصة بث أنمي متكاملة بتصميم أزرق متدرج ومشغل احترافي يدعم HLS و MPEG-DASH و MP4/WebM والترجمة المتعددة بدون أي اعتماد على يوتيوب." />
   <link rel="stylesheet" href="./styles.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dashjs@4.7.4/dist/dash.all.min.js"></script>
+  <script defer src="./player.js"></script>
+  <script defer src="./app.js"></script>
 </head>
 <body>
 
@@ -70,8 +73,6 @@
 
     <!-- ==================== VIEW 1: LIVE CATALOG ==================== -->
     <section id="catalogView" class="view-section">
-
-      <!-- Live Source Status Bar -->
       <div class="status-strip">
         <div class="status-pill">
           <span id="liveDot" class="status-dot"></span>
@@ -128,73 +129,40 @@
         </div>
       </div>
 
-      <!-- Loading Skeleton -->
       <div id="catalogLoader" class="anime-grid hidden"></div>
-
-      <!-- Real Anime Grid -->
       <div id="animeGrid" class="anime-grid"></div>
 
-      <!-- Empty State -->
       <div id="catalogEmpty" class="empty-box hidden">
         <p id="emptyTitle" class="empty-title"></p>
         <p id="emptySub" class="muted-text text-xs"></p>
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: WATCH ROOM ==================== -->
+    <!-- ==================== VIEW 2: WATCH ROOM (NO YOUTUBE DEPENDENCY) ==================== -->
     <section id="watchView" class="view-section hidden">
-
       <div class="watch-topbar">
         <button id="backBtn" type="button" class="btn btn-outline btn-sm"></button>
         <div class="watch-topbar-right">
           <span id="watchActivePill" class="meta-pill"></span>
-          <button id="addServerForEpBtn" type="button" class="btn btn-outline btn-sm"></button>
+          <button id="theaterBtn" type="button" class="btn btn-outline btn-sm"></button>
+          <button id="addServerForEpBtn" type="button" class="btn btn-primary btn-sm"></button>
         </div>
       </div>
 
-      <div class="watch-grid">
-        <!-- Main Column: Player + 4 Primary Free Servers + Official Links + Details -->
+      <div id="watchGrid" class="watch-grid">
+        <!-- Main Column: Custom Multi-Protocol Player + Server Selector + Details -->
         <div class="watch-main">
+          <!-- Custom Modular Anime Video Player Mount -->
+          <div id="playerMount" class="player-stage"></div>
 
-          <!-- Real Video Player Container -->
-          <div id="playerStage" class="player-stage">
-            <video id="nativeVideo" class="player-video hidden" controls playsinline crossorigin="anonymous"></video>
-            <iframe id="ytFrame" class="player-iframe hidden" title="OB ANIME Official Player"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-
-            <!-- Smooth Server Connecting Loader -->
-            <div id="playerConnecting" class="player-connecting hidden">
-              <div class="blue-spinner"></div>
-              <p id="playerConnectingText" class="text-xs"></p>
-            </div>
-
-            <!-- Interactive Official Free Server Stage (for Muse Asia / Ani-One / Crunchyroll / Spacetoon) -->
-            <div id="externalServerStage" class="external-server-stage hidden">
-              <img id="externalStageBg" class="external-stage-bg" src="" alt="" />
-              <div class="external-stage-scrim"></div>
-              <div class="no-stream-card">
-                <span id="externalStageBadge" class="server-stage-badge"></span>
-                <p id="noStreamTitle" class="no-stream-title"></p>
-                <p id="noStreamDesc" class="no-stream-desc"></p>
-                <div id="noStreamActions" class="no-stream-actions"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- HLS Quality Switcher Strip -->
-          <div id="hlsBar" class="card-panel hls-bar hidden">
-            <span id="hlsQualityLabel" class="text-xs muted-text"></span>
-            <div id="hlsLevelsWrap" class="pill-row"></div>
-          </div>
-
-          <!-- 4 Primary Free Servers + Multi-Language (AR / EN / JP) & Sub/Dub Panel -->
+          <!-- Multi-Server Streaming Source Selector -->
           <div class="card-panel server-panel">
             <div class="server-controls-head">
               <div class="control-group">
                 <span id="modeLabel" class="text-xs muted-text"></span>
                 <div class="seg-group">
-                  <button data-watchmode="sub" type="button" class="seg-btn watch-mode-btn active"></button>
+                  <button data-watchmode="all" type="button" class="seg-btn watch-mode-btn active"></button>
+                  <button data-watchmode="sub" type="button" class="seg-btn watch-mode-btn"></button>
                   <button data-watchmode="dub" type="button" class="seg-btn watch-mode-btn"></button>
                 </div>
               </div>
@@ -202,7 +170,8 @@
               <div class="control-group">
                 <span id="langLabel" class="text-xs muted-text"></span>
                 <div class="seg-group">
-                  <button data-watchlang="ar" type="button" class="seg-btn watch-lang-btn active">العربية</button>
+                  <button data-watchlang="all" type="button" class="seg-btn watch-lang-btn active"></button>
+                  <button data-watchlang="ar" type="button" class="seg-btn watch-lang-btn">العربية</button>
                   <button data-watchlang="en" type="button" class="seg-btn watch-lang-btn">English</button>
                   <button data-watchlang="jp" type="button" class="seg-btn watch-lang-btn">日本語</button>
                 </div>
@@ -217,16 +186,7 @@
             <div id="serversGrid" class="servers-grid"></div>
           </div>
 
-          <!-- Official Legal Streaming Platforms -->
-          <div id="legalPlatformsCard" class="card-panel hidden">
-            <div class="server-list-head">
-              <span id="legalHeading" class="text-xs muted-text"></span>
-              <span id="legalHint" class="text-xs muted-text"></span>
-            </div>
-            <div id="legalLinksRow" class="pill-row"></div>
-          </div>
-
-          <!-- Anime Details Card -->
+          <!-- Anime & Episode Details -->
           <div class="card-panel details-card">
             <div class="details-head">
               <div>
@@ -245,124 +205,275 @@
           </div>
         </div>
 
-        <!-- Side Column: Real Episode List -->
+        <!-- Side Column: Season Selector + Episode List -->
         <aside class="card-panel episodes-aside">
           <div class="episodes-head">
             <h3 id="episodesHeading" class="section-title-sm"></h3>
-            <span id="episodesCount" class="text-xs muted-text mono"></span>
+            <select id="seasonSelect" class="season-select" aria-label="Select Season"></select>
           </div>
           <div id="episodesList" class="episodes-list"></div>
         </aside>
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: ADMIN SERVER MANAGER ==================== -->
+    <!-- ==================== VIEW 3: ADMIN STREAMING MANAGEMENT DASHBOARD ==================== -->
     <section id="adminView" class="view-section hidden">
       <div class="section-head">
         <div>
           <h2 id="adminTitle" class="section-title"></h2>
           <p id="adminSub" class="muted-text text-xs"></p>
         </div>
+
+        <div class="admin-top-controls">
+          <div class="seg-group" role="tablist">
+            <button data-admintab="sources" type="button" class="seg-btn admin-tab-btn active"></button>
+            <button data-admintab="providers" type="button" class="seg-btn admin-tab-btn"></button>
+            <button data-admintab="subtitles" type="button" class="seg-btn admin-tab-btn"></button>
+          </div>
+          <input id="adminGlobalKey" type="password" class="admin-key-input hidden" placeholder="X-Admin-Key" dir="ltr" />
+        </div>
       </div>
 
-      <div class="admin-grid">
-        <form id="adminServerForm" class="card-panel admin-form">
-          <h3 id="adminFormHeading" class="section-title-sm"></h3>
+      <!-- ADMIN TAB 1: STREAMING SOURCES -->
+      <div id="adminSourcesTab" class="admin-grid">
+        <div class="admin-col-stack">
+          <form id="sourceForm" class="card-panel admin-form">
+            <div class="episodes-head">
+              <h3 id="sourceFormTitle" class="section-title-sm"></h3>
+              <button id="cancelEditSourceBtn" type="button" class="btn btn-outline btn-sm hidden">إلغاء التعديل</button>
+            </div>
+            <input id="srcEditId" type="hidden" value="" />
 
+            <div class="form-row-3">
+              <label class="field">
+                <span>Anime MAL ID</span>
+                <input id="srcMalId" type="number" min="1" required placeholder="52991" />
+              </label>
+              <label class="field">
+                <span>الموسم (Season)</span>
+                <input id="srcSeason" type="number" min="1" value="1" required />
+              </label>
+              <label class="field">
+                <span>الحلقة (Episode)</span>
+                <input id="srcEpisode" type="number" min="1" value="1" required />
+              </label>
+            </div>
+
+            <div class="form-row-2">
+              <label class="field">
+                <span>مزوّد البث (Provider)</span>
+                <select id="srcProvider"></select>
+              </label>
+              <label class="field">
+                <span>بروتوكول البث (Type)</span>
+                <select id="srcType">
+                  <option value="hls">HLS Adaptive (.m3u8)</option>
+                  <option value="mp4">Direct MP4 (.mp4)</option>
+                  <option value="webm">Direct WebM (.webm)</option>
+                  <option value="dash">MPEG-DASH (.mpd)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row-3">
+              <label class="field">
+                <span>اللغة</span>
+                <select id="srcLang">
+                  <option value="ar">العربية (AR)</option>
+                  <option value="en">English (EN)</option>
+                  <option value="jp">日本語 (JP)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>الوضع</span>
+                <select id="srcMode">
+                  <option value="sub">مترجم (Sub)</option>
+                  <option value="dub">مدبلج (Dub)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>أعلى جودة</span>
+                <select id="srcQuality">
+                  <option value="4K">4K (2160p)</option>
+                  <option value="1080p" selected>1080p FHD</option>
+                  <option value="720p">720p HD</option>
+                  <option value="480p">480p SD</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row-2">
+              <label class="field">
+                <span>اسم السيرفر</span>
+                <input id="srcName" type="text" required placeholder="Server 1 — HLS Adaptive" />
+              </label>
+              <label class="field">
+                <span>الأولوية (Priority)</span>
+                <input id="srcPriority" type="number" min="1" value="1" required />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>رابط البث المباشر / CDN / Self-Hosted (.m3u8 / .mp4 / .webm / .mpd)</span>
+              <input id="srcUrl" type="text" required dir="ltr" placeholder="https://cdn.yourdomain.com/anime/ep01/master.m3u8 or /media/ep01.mp4" />
+            </label>
+
+            <div class="check-row">
+              <label class="check-label"><input id="srcIsDefault" type="checkbox" /> <span>المصدر الافتراضي للحلقة</span></label>
+              <label class="check-label"><input id="srcIsEnabled" type="checkbox" checked /> <span>مفعّل</span></label>
+              <label class="check-label"><input id="srcRequiresToken" type="checkbox" /> <span>توقيع الرابط (Signed Token)</span></label>
+            </div>
+
+            <div class="form-footer">
+              <button id="saveSourceBtn" type="submit" class="btn btn-primary"></button>
+              <span id="sourceFormFeedback" class="text-xs"></span>
+            </div>
+          </form>
+
+          <!-- Episode Intro / Outro Timestamps Editor -->
+          <form id="epTimingForm" class="card-panel admin-form">
+            <h3 class="section-title-sm">توقيت تخطي الشارة والنهاية للحلقة (Skip Intro / Outro)</h3>
+            <div class="form-row-4">
+              <label class="field"><span>بداية الشارة (ث)</span><input id="epIntroStart" type="number" min="0" value="5" /></label>
+              <label class="field"><span>نهاية الشارة (ث)</span><input id="epIntroEnd" type="number" min="0" value="90" /></label>
+              <label class="field"><span>بداية النهاية (ث)</span><input id="epOutroStart" type="number" min="0" value="1320" /></label>
+              <label class="field"><span>نهاية الحلقة (ث)</span><input id="epOutroEnd" type="number" min="0" value="1440" /></label>
+            </div>
+            <div class="form-footer">
+              <button type="submit" class="btn btn-outline btn-sm">حفظ توقيت الحلقة الحالية</button>
+              <span id="epTimingFeedback" class="text-xs"></span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Organized Sources Directory -->
+        <div class="card-panel admin-list-panel">
+          <div class="episodes-head">
+            <h3 class="section-title-sm">مصادر البث المسجّلة (<span id="sourcesTotalCount" class="mono">0</span>)</h3>
+            <div class="filter-mini-row">
+              <input id="filterSrcMal" type="number" placeholder="MAL ID" class="mini-input" />
+              <select id="filterSrcType" class="mini-select">
+                <option value="">كل الأنواع</option>
+                <option value="hls">HLS</option>
+                <option value="mp4">MP4</option>
+                <option value="webm">WebM</option>
+                <option value="dash">MPEG-DASH</option>
+              </select>
+              <select id="filterSrcProvider" class="mini-select">
+                <option value="">كل المزودين</option>
+              </select>
+            </div>
+          </div>
+          <div id="adminSourcesList" class="admin-servers-list"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 2: STREAMING PROVIDERS -->
+      <div id="adminProvidersTab" class="admin-grid hidden">
+        <form id="providerForm" class="card-panel admin-form">
+          <h3 class="section-title-sm">إضافة مزوّد بث جديد (CDN / Nginx / HLS / DASH)</h3>
           <div class="form-row-2">
             <label class="field">
-              <span id="fMalIdLabel">MAL ID (معرّف الأنمي)</span>
-              <input id="fMalId" type="number" min="1" required placeholder="52991" />
+              <span>اسم المزوّد</span>
+              <input id="provName" type="text" required placeholder="BunnyCDN Edge HLS" />
             </label>
             <label class="field">
-              <span id="fEpLabel">رقم الحلقة</span>
-              <input id="fEp" type="number" min="1" value="1" required />
+              <span>نوع المزوّد</span>
+              <select id="provType">
+                <option value="hls">HLS</option>
+                <option value="mp4">Direct MP4</option>
+                <option value="webm">Direct WebM</option>
+                <option value="dash">MPEG-DASH</option>
+                <option value="cdn">Cloud CDN</option>
+                <option value="self_hosted">Self-Hosted Nginx</option>
+                <option value="authorized">Authorized Provider</option>
+              </select>
             </label>
           </div>
-
           <div class="form-row-2">
             <label class="field">
-              <span id="fLangLabel">لغة السيرفر</span>
-              <select id="fLang">
-                <option value="ar">العربية (AR)</option>
-                <option value="en">English (EN)</option>
-                <option value="jp">日本語 (JP)</option>
-              </select>
+              <span>النطاق الأساسي (اختياري)</span>
+              <input id="provDomain" type="text" dir="ltr" placeholder="https://stream.yourdomain.com" />
             </label>
             <label class="field">
-              <span id="fModeLabel">نوع العرض</span>
-              <select id="fMode">
-                <option value="sub">مترجم (Sub)</option>
-                <option value="dub">مدبلج (Dub)</option>
-              </select>
+              <span>الأولوية</span>
+              <input id="provPriority" type="number" min="1" value="5" />
             </label>
           </div>
-
-          <div class="form-row-2">
-            <label class="field">
-              <span id="fTypeLabel">نوع البث</span>
-              <select id="fType">
-                <option value="hls">HLS Adaptive (.m3u8)</option>
-                <option value="mp4">MP4 / WebM مباشر</option>
-                <option value="youtube">YouTube رسمي (رابط أو ID)</option>
-              </select>
-            </label>
-            <label class="field">
-              <span id="fQualityLabel">أعلى جودة</span>
-              <select id="fQuality">
-                <option value="4K">4K (2160p)</option>
-                <option value="1080p" selected>1080p Full HD</option>
-                <option value="720p">720p HD</option>
-                <option value="480p">480p</option>
-              </select>
-            </label>
-          </div>
-
-          <label class="field">
-            <span id="fNameLabel">اسم السيرفر</span>
-            <input id="fName" type="text" required placeholder="مثال: سيرفر OB العربي السريع" />
-          </label>
-
-          <label class="field">
-            <span id="fUrlLabel">رابط البث (.m3u8 / .mp4 / رابط يوتيوب رسمي)</span>
-            <input id="fUrl" type="text" required placeholder="https://cdn.example.com/ep1/master.m3u8" dir="ltr" />
-          </label>
-
-          <div class="form-row-2">
-            <label class="field">
-              <span id="fSubUrlLabel">ملف الترجمة .vtt (اختياري)</span>
-              <input id="fSubUrl" type="url" placeholder="https://cdn.example.com/ep1/ar.vtt" dir="ltr" />
-            </label>
-            <label class="field">
-              <span id="fRegionLabel">المنطقة / CDN</span>
-              <input id="fRegion" type="text" value="Middle East CDN" />
-            </label>
-          </div>
-
-          <label id="fAdminKeyWrap" class="field hidden">
-            <span>Admin Key</span>
-            <input id="fAdminKey" type="password" placeholder="X-Admin-Key" dir="ltr" />
-          </label>
-
+          <label class="check-label"><input id="provSigned" type="checkbox" /> <span>يتطلب روابط موقّعة (Signed URLs)</span></label>
           <div class="form-footer">
-            <button type="submit" id="adminSubmitBtn" class="btn btn-primary"></button>
-            <span id="adminFeedback" class="text-xs"></span>
+            <button type="submit" class="btn btn-primary">إضافة المزوّد</button>
+            <span id="providerFeedback" class="text-xs"></span>
           </div>
         </form>
 
         <div class="card-panel admin-list-panel">
           <div class="episodes-head">
-            <h3 id="adminListHeading" class="section-title-sm"></h3>
-            <span id="adminServerCount" class="text-xs muted-text mono">0</span>
+            <h3 class="section-title-sm">مزودو البث المعتمدون</h3>
+            <span id="providersCount" class="text-xs muted-text mono">0</span>
           </div>
-          <div id="adminServersList" class="admin-servers-list"></div>
+          <div id="adminProvidersList" class="admin-servers-list"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 3: SUBTITLES (SRT & VTT) -->
+      <div id="adminSubtitlesTab" class="admin-grid hidden">
+        <form id="subtitleForm" class="card-panel admin-form">
+          <h3 class="section-title-sm">إضافة ملف ترجمة (SRT أو VTT — يتم تحويل SRT تلقائياً إلى WebVTT)</h3>
+          <div class="form-row-3">
+            <label class="field"><span>Anime MAL ID</span><input id="subMalId" type="number" min="1" required placeholder="52991" /></label>
+            <label class="field"><span>الموسم</span><input id="subSeason" type="number" min="1" value="1" required /></label>
+            <label class="field"><span>الحلقة</span><input id="subEpisode" type="number" min="1" value="1" required /></label>
+          </div>
+          <div class="form-row-3">
+            <label class="field">
+              <span>لغة الترجمة</span>
+              <select id="subLang">
+                <option value="ar">العربية (ar)</option>
+                <option value="en">English (en)</option>
+                <option value="jp">日本語 (jp)</option>
+                <option value="fr">Français (fr)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>التسمية في المشغل</span>
+              <input id="subLabel" type="text" required value="العربية" />
+            </label>
+            <label class="field">
+              <span>الصيغة</span>
+              <select id="subFormat">
+                <option value="vtt">WebVTT (.vtt)</option>
+                <option value="srt">SubRip (.srt — تحويل تلقائي)</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>رابط ملف الترجمة (اختياري عند لصق المحتوى أدناه)</span>
+            <input id="subUrl" type="url" dir="ltr" placeholder="https://cdn.yourdomain.com/subs/ep01-ar.srt" />
+          </label>
+          <label class="field">
+            <span>أو الصق محتوى SRT / WebVTT مباشرة</span>
+            <textarea id="subContent" rows="5" dir="auto" placeholder="1&#10;00:00:01,000 --> 00:00:04,500&#10;مرحباً بكم في OB ANIME"></textarea>
+          </label>
+          <label class="check-label"><input id="subDefault" type="checkbox" checked /> <span>الترجمة الافتراضية لهذه الحلقة</span></label>
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary">حفظ الترجمة</button>
+            <span id="subtitleFeedback" class="text-xs"></span>
+          </div>
+        </form>
+
+        <div class="card-panel admin-list-panel">
+          <div class="episodes-head">
+            <h3 class="section-title-sm">ملفات الترجمة المسجّلة</h3>
+            <span id="subtitlesCount" class="text-xs muted-text mono">0</span>
+          </div>
+          <div id="adminSubtitlesList" class="admin-servers-list"></div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Interactive Toast Container & Scroll-to-Top -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
   <button id="scrollTopBtn" type="button" class="scroll-top-btn hidden" aria-label="العودة للأعلى">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -373,10 +484,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span><strong>OB ANIME</strong> • <span id="footerNote"></span></span>
-      <span class="mono text-xs">AniList Live • 4 Primary Free Servers • HLS / MP4 / Official YouTube</span>
+      <span class="mono text-xs">HLS • MPEG-DASH • MP4/WebM • SRT/VTT • Zero YouTube</span>
     </div>
   </footer>
-
-  <script src="./app.js"></script>
 </body>
 </html>

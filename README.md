@@ -1,50 +1,41 @@
-# OB ANIME — منصة الأنمي الحقيقية المتكاملة
+# OB ANIME — Multi-Protocol Anime Streaming Platform (Zero YouTube Dependency)
 
-تطبيق ويب حقيقي متكامل (Full-Stack) مبني على **Node.js 22 + SQLite** بدون تعقيد وبدون اعتماديات ثقيلة، مصمم بواجهة هادئة وبسيطة (`RTL / LTR` — عربي / إنجليزي / ياباني).
+A full-stack anime streaming platform built on **Node.js 22 + SQLite** with a modular, provider-based multi-protocol streaming engine and an animated Ocean-Blue UI (`RTL / LTR` — Arabic / English / Japanese).
 
-## المميزات الحقيقية
+## Key Capabilities
 
-1. **مكتبة أنمي حقيقية ومتجددة تلقائياً:**
-   - تتصل مباشرة بـ **Jikan API v4 (MyAnimeList)** ومع بديل تلقائي **AniList GraphQL API** لجلب أنميات الموسم الحالي، الأعلى تقييماً، والبحث في أكثر من **25,000 أنمي حقيقي** مع قوائم الحلقات الرسمية والتقييمات والملصقات.
-   - مزودة بتخزين مؤقت ذكي في **SQLite** لتسريع التحميل واحترام حدود الـ API، ومكتبة احتياطية حقيقية عند العمل بدون إنترنت.
-2. **مشغل فيديو حقيقي متعدد المحركات:**
-   - يدعم بث **HLS التكيفي (`.m3u8`)** مع تبديل الجودات الحقيقي (`4K / 1080p / 720p / 480p / Auto`).
-   - يدعم ملفات **MP4 / WebM** المباشرة مع مسارات الترجمة الحقيقية **WebVTT (`.vtt`)**.
-   - يدعم تضمين **YouTube الرسمي** (`youtube-nocookie.com`) للحلقات المرخصة المجانية والعروض الرسمية.
-   - يعرض تلقائياً روابط المنصات الرسمية المرخصة (Crunchyroll، Netflix، Shahid، Muse Asia، Spacetoon Go...) لكل أنمي.
-3. **نظام سيرفرات متعدد اللغات (عربي • إنجليزي • ياباني | مدبلج • مترجم) + لوحة إدارة:**
-   - صفحة **إدارة السيرفرات** تتيح لك إضافة روابط البث المرخصة الخاصة بك لكل حلقة وحفظها مباشرة في قاعدة بيانات `data/ob_anime.db` لتعمل فوراً في صفحة المشاهدة.
-4. **قائمة المشاهدة ومتابعة المشاهدة (SQLite):**
-   - حفظ الأعمال في قائمتك وحفظ آخر حلقة وموضع المشاهدة تلقائياً.
+1. **Multi-Protocol Streaming Engine (Zero YouTube Dependency):**
+   - **HLS (`.m3u8`)** via `HLS.js` (with native Safari HLS fallback), Adaptive Bitrate (ABR) auto quality, and manual resolution switching.
+   - **MPEG-DASH (`.mpd`)** via `dash.js` with ABR auto quality and manual bitrate/resolution selection.
+   - **Direct MP4 & WebM** via native HTML5 `<video>` with **HTTP `206 Partial Content` Range Requests** for instant seeking and buffering.
+   - **Signed URLs & Expiring Access Tokens** (HMAC-SHA256 `ob_token` + `ob_exp`) for authorized CDN and self-hosted delivery.
+   - **Self-Hosted Nginx Streaming Config** included in `nginx/streaming.conf`.
+2. **Custom Anime Video Player (`public/player.js`):**
+   - Play/Pause, Seek & Buffered bar, `-10s / +10s`, Volume/Mute, Playback Speed (`0.5x–2x`), Quality selector, Subtitle selector (`CC`), **Skip Intro**, **Skip Outro**, Previous/Next Episode, **Auto-Play Next Episode** countdown, **Resume Playback**, Fullscreen, Picture-in-Picture, Theater Mode, Keyboard Shortcuts (`?`), and **Automatic Server Failover** on playback errors.
+3. **Subtitles Engine (`server/subtitles.js`):**
+   - Supports **SRT** and **WebVTT (`.vtt`)** in Arabic, English, Japanese, and more.
+   - Automatically converts `.srt` files (remote or inline) to browser-ready **WebVTT** on `/api/subtitles/:id.vtt`.
+4. **Admin Streaming Management Dashboard:**
+   - Manage **Streaming Providers**, **Independent Episode Sources** (Add, Edit, Delete, Enable/Disable, Set Default, Priority, Live Availability & Latency Test), **Episode Intro/Outro Timestamps**, and **Subtitle Tracks**.
+5. **Normalized SQLite Database (`server/db.js`):**
+   - Tables: `anime`, `seasons`, `episodes`, `streaming_providers`, `streaming_sources`, `subtitle_tracks`, `watch_progress`, `playback_history`, `watchlist`, `api_cache`.
 
 ---
 
-## التشغيل السريع محلياً
-
-تأكد من توفر **Node.js 22** أو أحدث:
+## Quick Start
 
 ```bash
-cd ob-anime
 npm start
 ```
 
-ثم افتح المتصفح على: `http://localhost:3000`
+Open `http://localhost:3000`.
 
-### تشغيل الاختبارات
+### Run Automated Tests
 
 ```bash
 npm test
 ```
 
----
+### Self-Hosted Media Delivery
 
-## النشر على الإنترنت (Production Deployment)
-
-المشروع جاهز للنشر مباشرة عبر `Dockerfile` على **Railway** أو **Render** أو **Fly.io** أو أي خادم VPS:
-
-```bash
-docker build -t ob-anime .
-docker run -p 3000:3000 -e ADMIN_KEY=your-secret-key -v $(pwd)/data:/app/data ob-anime
-```
-
-> **ملاحظة:** عند ضبط المتغير البيئي `ADMIN_KEY`، سيتم حماية عمليات إضافة وحذف السيرفرات في لوحة الإدارة بكلمة مرور (`X-Admin-Key`).
+Place authorized transcoded media (`.m3u8`/`.ts`, `.mpd`/`.m4s`, `.mp4`, `.webm`) in `./media` (or behind Nginx using `nginx/streaming.conf`), then register the stream URL in **Streaming Admin → Sources**.
