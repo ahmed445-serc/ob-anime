@@ -1593,21 +1593,24 @@ scrollTopBtn.addEventListener('click', () => {
 // ==================== BOOTSTRAP ====================
 (async function init() {
   applyUiChrome();
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 1400);
-    const res = await fetch('./api/health', { signal: controller.signal });
-    clearTimeout(timer);
-    if (res.ok) {
-      const health = await res.json();
-      if (health && health.status === 'ok') {
-        state.backendAvailable = true;
-        state.adminKeyRequired = Boolean(health.adminKeyRequired);
-        document.getElementById('fAdminKeyWrap').classList.toggle('hidden', !state.adminKeyRequired);
+  const isStaticHost = /\.github\.io$/i.test(window.location.hostname);
+  if (!isStaticHost) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 1400);
+      const res = await fetch('./api/health', { signal: controller.signal });
+      clearTimeout(timer);
+      if (res.ok) {
+        const health = await res.json();
+        if (health && health.status === 'ok') {
+          state.backendAvailable = true;
+          state.adminKeyRequired = Boolean(health.adminKeyRequired);
+          document.getElementById('fAdminKeyWrap').classList.toggle('hidden', !state.adminKeyRequired);
+        }
       }
+    } catch {
+      state.backendAvailable = false;
     }
-  } catch {
-    state.backendAvailable = false;
   }
   await loadUserCollections();
   await loadCatalog();
