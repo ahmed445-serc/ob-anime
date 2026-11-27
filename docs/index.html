@@ -4,14 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OB ANIME — منصة الأنمي الحقيقية</title>
-  <meta name="description" content="OB ANIME — منصة أنمي هادئة وبسيطة بمكتبة حقيقية متجددة تلقائياً ومشغل عالي الجودة متعدد السيرفرات (عربي، إنجليزي، ياباني — مدبلج ومترجم)." />
+  <meta name="description" content="OB ANIME — منصة أنمي تفاعلية بتصميم أزرق متدرج، مكتبة أنمي حقيقية متجددة تلقائياً، و4 سيرفرات أساسية مشهورة ومجانية مع دعم المترجم والمدبلج." />
   <link rel="stylesheet" href="./styles.css" />
-  <!-- Optional HLS.js for adaptive .m3u8 playback in Chrome/Firefox/Edge (falls back cleanly to native HLS on Safari) -->
   <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 </head>
 <body>
 
-  <!-- Calm Sticky Header -->
+  <!-- Animated Ambient Blue Ocean Gradient Backdrop -->
+  <div class="ambient-ocean" aria-hidden="true">
+    <div class="ocean-orb orb-1"></div>
+    <div class="ocean-orb orb-2"></div>
+    <div class="ocean-orb orb-3"></div>
+  </div>
+
+  <!-- Sticky Glassmorphic Header -->
   <header class="site-header">
     <div class="container header-inner">
       <button id="brandBtn" type="button" class="brand-btn">
@@ -71,31 +77,34 @@
           <span id="liveDot" class="status-dot"></span>
           <span id="liveStatusText"></span>
         </div>
-        <div id="catalogStats" class="muted-text text-xs"></div>
+        <div id="catalogStats" class="muted-text text-xs mono"></div>
       </div>
 
-      <!-- Hero Spotlight -->
+      <!-- Interactive Auto-Rotating Hero Carousel -->
       <div id="heroCard" class="hero-card hidden">
         <img id="heroBg" class="hero-bg" src="" alt="" />
         <div class="hero-scrim"></div>
-        <div class="hero-body">
-          <div class="hero-meta">
-            <span id="heroScore" class="meta-chip"></span>
-            <span id="heroYear"></span>
-            <span id="heroEps"></span>
-            <span id="heroStudio"></span>
+        <div class="hero-inner">
+          <div class="hero-body">
+            <div class="hero-meta">
+              <span id="heroScore" class="meta-chip"></span>
+              <span id="heroYear"></span>
+              <span id="heroEps"></span>
+              <span id="heroStudio"></span>
+            </div>
+            <h1 id="heroTitle" class="hero-title"></h1>
+            <p id="heroSubTitle" class="hero-subtitle"></p>
+            <p id="heroSynopsis" class="hero-synopsis"></p>
+            <div class="hero-actions">
+              <button id="heroWatchBtn" type="button" class="btn btn-primary"></button>
+              <button id="heroSaveBtn" type="button" class="btn btn-ghost-light"></button>
+            </div>
           </div>
-          <h1 id="heroTitle" class="hero-title"></h1>
-          <p id="heroSubTitle" class="hero-subtitle"></p>
-          <p id="heroSynopsis" class="hero-synopsis"></p>
-          <div class="hero-actions">
-            <button id="heroWatchBtn" type="button" class="btn btn-primary"></button>
-            <button id="heroSaveBtn" type="button" class="btn btn-ghost-light"></button>
-          </div>
+          <div id="heroDots" class="hero-dots" aria-label="تبديل الأعمال المميزة"></div>
         </div>
       </div>
 
-      <!-- Continue Watching Strip (from SQLite history) -->
+      <!-- Continue Watching Strip -->
       <div id="historySection" class="block-section hidden">
         <div class="section-head">
           <h2 id="historyHeading" class="section-title"></h2>
@@ -103,7 +112,10 @@
         <div id="historyRow" class="history-row"></div>
       </div>
 
-      <!-- Catalog Section Heading & Controls -->
+      <!-- Interactive Genre Filter Chips -->
+      <div id="genreStrip" class="genre-strip"></div>
+
+      <!-- Catalog Section Heading & Pagination -->
       <div class="section-head catalog-head">
         <div>
           <h2 id="catalogTitle" class="section-title"></h2>
@@ -141,19 +153,28 @@
       </div>
 
       <div class="watch-grid">
-        <!-- Main Column: Real Video Player + Multi-Language Servers + Legal Platforms + Info -->
+        <!-- Main Column: Player + 4 Primary Free Servers + Official Links + Details -->
         <div class="watch-main">
 
-          <!-- Real Video Player Container (HLS / MP4 / Official YouTube) -->
+          <!-- Real Video Player Container -->
           <div id="playerStage" class="player-stage">
             <video id="nativeVideo" class="player-video hidden" controls playsinline crossorigin="anonymous"></video>
             <iframe id="ytFrame" class="player-iframe hidden" title="OB ANIME Official Player"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
 
-            <!-- Empty / No Stream Configured Overlay -->
-            <div id="noStreamOverlay" class="no-stream-overlay hidden">
+            <!-- Smooth Server Connecting Loader -->
+            <div id="playerConnecting" class="player-connecting hidden">
+              <div class="blue-spinner"></div>
+              <p id="playerConnectingText" class="text-xs"></p>
+            </div>
+
+            <!-- Interactive Official Free Server Stage (for Muse Asia / Ani-One / Crunchyroll / Spacetoon) -->
+            <div id="externalServerStage" class="external-server-stage hidden">
+              <img id="externalStageBg" class="external-stage-bg" src="" alt="" />
+              <div class="external-stage-scrim"></div>
               <div class="no-stream-card">
+                <span id="externalStageBadge" class="server-stage-badge"></span>
                 <p id="noStreamTitle" class="no-stream-title"></p>
                 <p id="noStreamDesc" class="no-stream-desc"></p>
                 <div id="noStreamActions" class="no-stream-actions"></div>
@@ -161,13 +182,13 @@
             </div>
           </div>
 
-          <!-- HLS Quality Switcher Strip (shown when HLS multi-quality levels are active) -->
+          <!-- HLS Quality Switcher Strip -->
           <div id="hlsBar" class="card-panel hls-bar hidden">
             <span id="hlsQualityLabel" class="text-xs muted-text"></span>
             <div id="hlsLevelsWrap" class="pill-row"></div>
           </div>
 
-          <!-- Multi-Language & Dub/Sub Server Panel -->
+          <!-- 4 Primary Free Servers + Multi-Language (AR / EN / JP) & Sub/Dub Panel -->
           <div class="card-panel server-panel">
             <div class="server-controls-head">
               <div class="control-group">
@@ -190,13 +211,13 @@
 
             <div class="server-list-head">
               <span id="serversHeading" class="text-xs muted-text"></span>
-              <span id="serverCountInfo" class="text-xs muted-text"></span>
+              <span id="serverCountInfo" class="text-xs muted-text mono"></span>
             </div>
 
             <div id="serversGrid" class="servers-grid"></div>
           </div>
 
-          <!-- Official Legal Streaming Platforms (from MyAnimeList / AniList) -->
+          <!-- Official Legal Streaming Platforms -->
           <div id="legalPlatformsCard" class="card-panel hidden">
             <div class="server-list-head">
               <span id="legalHeading" class="text-xs muted-text"></span>
@@ -245,7 +266,6 @@
       </div>
 
       <div class="admin-grid">
-        <!-- Add Licensed Server Form -->
         <form id="adminServerForm" class="card-panel admin-form">
           <h3 id="adminFormHeading" class="section-title-sm"></h3>
 
@@ -330,7 +350,6 @@
           </div>
         </form>
 
-        <!-- Saved Servers List (SQLite) -->
         <div class="card-panel admin-list-panel">
           <div class="episodes-head">
             <h3 id="adminListHeading" class="section-title-sm"></h3>
@@ -343,10 +362,18 @@
 
   </main>
 
+  <!-- Interactive Toast Container & Scroll-to-Top -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <button id="scrollTopBtn" type="button" class="scroll-top-btn hidden" aria-label="العودة للأعلى">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M18 15l-6-6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </button>
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <span><strong>OB ANIME</strong> • <span id="footerNote"></span></span>
-      <span class="mono text-xs">Jikan / AniList Live • HLS / MP4 • SQLite</span>
+      <span class="mono text-xs">AniList Live • 4 Primary Free Servers • HLS / MP4 / Official YouTube</span>
     </div>
   </footer>
 

@@ -1,4 +1,4 @@
-/* OB ANIME — Real Dual-Mode Client Application (Full-Stack Node+SQLite & Direct Live GitHub Pages) */
+/* OB ANIME — Animated Blue Gradient Dual-Mode Client Application */
 
 const I18N = {
   ar: {
@@ -11,13 +11,13 @@ const I18N = {
     liveJikan: 'متصل مباشرة بـ MyAnimeList (تحديث تلقائي مستمر)',
     liveAnilist: 'متصل مباشرة بـ AniList (تحديث تلقائي مستمر)',
     liveCache: 'مكتبة حقيقية محدّثة (تخزين مؤقت سريع)',
-    liveOffline: 'مكتبة الأنمي المحلية (عند الاتصال بالإنترنت تتحدث تلقائياً)',
+    liveOffline: 'مكتبة الأنمي المحلية',
     watchNow: 'مشاهدة الآن',
     save: 'إضافة للقائمة',
     saved: 'في قائمتي ✓',
     continueWatching: 'متابعة المشاهدة',
     seasonalTitle: 'أنميات الموسم الحالي',
-    seasonalSub: 'تُجلب تلقائياً من قاعدة بيانات الأنمي العالمية بشكل مستمر',
+    seasonalSub: 'مكتبة حقيقية متجددة تلقائياً — متوفرة بالمترجم والمدبلج',
     topTitle: 'أفضل الأنميات على الإطلاق',
     topSub: 'الأعمال الأعلى تقييماً وشهرة عالمياً',
     searchTitle: 'نتائج البحث',
@@ -26,37 +26,52 @@ const I18N = {
     prevPage: 'السابق',
     nextPage: 'التالي',
     backToCatalog: 'العودة للمكتبة',
-    addServerForEp: '+ إضافة سيرفر لهذه الحلقة',
+    addServerForEp: '+ إضافة سيرفر مخصص',
     modeLabel: 'نوع العرض:',
     langLabel: 'لغة السيرفر:',
     sub: 'مترجم',
     dub: 'مدبلج',
-    serversHeading: 'السيرفرات المضافة لهذه الحلقة',
-    noServersForFilter: 'لا يوجد سيرفر مضاف حالياً لهذه اللغة والوضع. يمكنك اختيار سيرفر آخر أو إضافته من لوحة الإدارة.',
-    noStreamTitle: 'لم يتم ربط سيرفر بث مباشر لهذه الحلقة بعد',
-    noStreamDesc: 'يمكنك تشغيل العرض الرسمي، أو المشاهدة عبر المنصات الرسمية المرخصة أدناه، أو إضافة رابط بث مرخص (.m3u8 / .mp4 / YouTube) من لوحة إدارة السيرفرات.',
-    playOfficialTrailer: 'تشغيل العرض الرسمي (YouTube)',
-    legalHeading: 'المشاهدة القانونية على المنصات الرسمية',
+    serversHeading: 'السيرفرات الأساسية المشهورة والمجانية (4 سيرفرات أساسية)',
+    primaryBadge: 'سيرفر أساسي مجاني',
+    customBadge: 'سيرفر مخصص',
+    connectingTo: 'جاري الاتصال بـ',
+    openFreeWatch: 'فتح المشاهدة المجانية الآن ↗',
+    playOfficialTrailer: 'تشغيل العرض الرسمي داخل المشغل',
+    legalHeading: 'المنصات الرسمية الإضافية لهذا الأنمي',
     legalHint: 'روابط مرخصة مباشرة',
     episodesHeading: 'قائمة الحلقات الحقيقية',
     prevEp: 'الحلقة السابقة',
     nextEp: 'الحلقة التالية',
     hlsQuality: 'جودة البث الحقيقية (HLS):',
     auto: 'تلقائي',
-    adminTitle: 'لوحة إدارة السيرفرات الحقيقية',
-    adminSub: 'أضف روابط البث المرخصة الخاصة بك (HLS .m3u8 أو MP4 أو YouTube رسمي) مع ملفات الترجمة .vtt وستظهر فوراً في صفحة المشاهدة.',
-    adminFormHeading: 'إضافة سيرفر جديد لحلقة',
+    adminTitle: 'لوحة إدارة السيرفرات المخصصة',
+    adminSub: 'بجانب السيرفرات الأساسية الأربعة، يمكنك إضافة روابط بث مباشرة (.m3u8 / .mp4 / YouTube) مع ملف ترجمة .vtt لأي حلقة.',
+    adminFormHeading: 'إضافة سيرفر إضافي لحلقة',
     adminSubmit: 'حفظ السيرفر',
-    adminListHeading: 'السيرفرات المحفوظة',
+    adminListHeading: 'السيرفرات المخصصة المحفوظة',
     adminSavedOk: 'تم حفظ السيرفر بنجاح ✓',
     adminOpenEp: 'فتح',
     adminDelete: 'حذف',
     emptySearchTitle: 'لا توجد نتائج مطابقة',
-    emptySearchSub: 'جرّب البحث بالاسم الإنجليزي أو الياباني أو العربي.',
+    emptySearchSub: 'جرّب تغيير التصنيف أو البحث بالاسم الإنجليزي أو العربي.',
     emptyWatchlistTitle: 'قائمتك فارغة حالياً',
     emptyWatchlistSub: 'احفظ أي أنمي لتجده هنا بسهولة.',
     epWord: 'الحلقة',
-    footerNote: 'منصة أنمي حقيقية بتصميم رايق وبسيط'
+    toastSaved: 'تمت الإضافة إلى قائمتي ✓',
+    toastRemoved: 'تمت الإزالة من قائمتي',
+    toastServerSwitched: 'تم التبديل إلى',
+    subTag: 'مترجم',
+    footerNote: 'تجربة مشاهدة أنمي تفاعلية بتدرجات الأزرق و4 سيرفرات أساسية مجانية',
+    genres: {
+      All: 'الكل',
+      Action: 'أكشن',
+      Fantasy: 'خيال',
+      Adventure: 'مغامرة',
+      Drama: 'دراما',
+      Comedy: 'كوميديا',
+      'Sci-Fi': 'خيال علمي',
+      Romance: 'رومانسي'
+    }
   },
   en: {
     dir: 'ltr',
@@ -74,7 +89,7 @@ const I18N = {
     saved: 'Saved ✓',
     continueWatching: 'Continue Watching',
     seasonalTitle: 'Currently Airing Seasonal Anime',
-    seasonalSub: 'Continuously updated from global anime databases',
+    seasonalSub: 'Continuously updated live library — Subtitled & Dubbed',
     topTitle: 'Top Rated Anime',
     topSub: 'Highest rated and most popular series worldwide',
     searchTitle: 'Search Results',
@@ -83,37 +98,52 @@ const I18N = {
     prevPage: 'Previous',
     nextPage: 'Next',
     backToCatalog: 'Back to Library',
-    addServerForEp: '+ Add Server for Episode',
+    addServerForEp: '+ Add Custom Server',
     modeLabel: 'Format:',
     langLabel: 'Server Lang:',
     sub: 'Sub',
     dub: 'Dub',
-    serversHeading: 'Configured Servers for this Episode',
-    noServersForFilter: 'No server configured for this language & mode yet. Switch tabs or add one in Servers Admin.',
-    noStreamTitle: 'No direct stream server linked to this episode yet',
-    noStreamDesc: 'Play the official trailer, watch on official licensed platforms below, or add your licensed stream (.m3u8 / .mp4 / YouTube) in Servers Admin.',
-    playOfficialTrailer: 'Play Official Trailer (YouTube)',
-    legalHeading: 'Watch Officially on Licensed Platforms',
-    legalHint: 'Official links',
+    serversHeading: '4 Primary Famous Free Official Servers',
+    primaryBadge: 'Primary Free Server',
+    customBadge: 'Custom Server',
+    connectingTo: 'Connecting to',
+    openFreeWatch: 'Watch Free on Official Server ↗',
+    playOfficialTrailer: 'Play Official Video in Player',
+    legalHeading: 'More Official Platforms for This Anime',
+    legalHint: 'Licensed links',
     episodesHeading: 'Episodes',
     prevEp: 'Previous',
     nextEp: 'Next Episode',
     hlsQuality: 'Live HLS Stream Quality:',
     auto: 'Auto',
-    adminTitle: 'Streaming Server Manager',
-    adminSub: 'Add licensed HLS (.m3u8), direct MP4, or official YouTube stream URLs with optional .vtt subtitles for AR / EN / JP Dub & Sub.',
-    adminFormHeading: 'Add Server for an Episode',
+    adminTitle: 'Custom Streaming Server Manager',
+    adminSub: 'Alongside the 4 primary free servers, add custom licensed HLS (.m3u8), MP4, or official YouTube streams with .vtt subtitles.',
+    adminFormHeading: 'Add Custom Server for Episode',
     adminSubmit: 'Save Server',
-    adminListHeading: 'Saved Servers',
+    adminListHeading: 'Saved Custom Servers',
     adminSavedOk: 'Server saved successfully ✓',
     adminOpenEp: 'Watch',
     adminDelete: 'Delete',
     emptySearchTitle: 'No matching anime found',
-    emptySearchSub: 'Try searching with English, Romaji, or Japanese title.',
+    emptySearchSub: 'Try another genre chip or search keyword.',
     emptyWatchlistTitle: 'Your watchlist is empty',
     emptyWatchlistSub: 'Save any anime to find it here anytime.',
     epWord: 'Episode',
-    footerNote: 'Real extensible anime platform with a calm minimal design'
+    toastSaved: 'Added to Watchlist ✓',
+    toastRemoved: 'Removed from Watchlist',
+    toastServerSwitched: 'Switched to',
+    subTag: 'Sub',
+    footerNote: 'Interactive ocean-blue anime platform with 4 primary free official servers',
+    genres: {
+      All: 'All',
+      Action: 'Action',
+      Fantasy: 'Fantasy',
+      Adventure: 'Adventure',
+      Drama: 'Drama',
+      Comedy: 'Comedy',
+      'Sci-Fi': 'Sci-Fi',
+      Romance: 'Romance'
+    }
   },
   jp: {
     dir: 'ltr',
@@ -131,7 +161,7 @@ const I18N = {
     saved: '保存済み ✓',
     continueWatching: '視聴を続ける',
     seasonalTitle: '今期放送中のアニメ',
-    seasonalSub: 'グローバルDBから自動的に最新作を取得',
+    seasonalSub: '最新作を自動更新・字幕/吹替対応',
     topTitle: '高評価アニメ一覧',
     topSub: '世界中で人気の名作・話題作',
     searchTitle: '検索結果',
@@ -140,41 +170,55 @@ const I18N = {
     prevPage: '前へ',
     nextPage: '次へ',
     backToCatalog: '一覧へ戻る',
-    addServerForEp: '+ この話にサーバー追加',
+    addServerForEp: '+ カスタムサーバー追加',
     modeLabel: '形式:',
     langLabel: 'サーバー言語:',
     sub: '字幕',
     dub: '吹替',
-    serversHeading: 'このエピソードの登録サーバー',
-    noServersForFilter: 'この言語・形式のサーバーはまだ登録されていません。',
-    noStreamTitle: 'この話の配信サーバーはまだ登録されていません',
-    noStreamDesc: '公式トレーラーの再生、公式配信サイトでの視聴、またはサーバー管理画面から正規URL (.m3u8 / .mp4 / YouTube) を登録できます。',
-    playOfficialTrailer: '公式トレーラーを再生',
-    legalHeading: '公式配信プラットフォーム',
+    serversHeading: '4つの主要無料公式サーバー',
+    primaryBadge: '主要無料サーバー',
+    customBadge: 'カスタム',
+    connectingTo: '接続中:',
+    openFreeWatch: '公式無料配信を開く ↗',
+    playOfficialTrailer: '公式動画をプレーヤーで再生',
+    legalHeading: 'その他の公式配信プラットフォーム',
     legalHint: '正規リンク',
     episodesHeading: 'エピソード一覧',
     prevEp: '前の話',
     nextEp: '次の話',
     hlsQuality: 'HLS画質選択:',
     auto: '自動',
-    adminTitle: '配信サーバー管理',
-    adminSub: '正規のHLS (.m3u8)、MP4、公式YouTube URLおよび字幕ファイル(.vtt)を言語別・字幕/吹替別に登録できます。',
+    adminTitle: 'カスタムサーバー管理',
+    adminSub: '4つの主要サーバーに加え、正規のHLS (.m3u8)、MP4、公式YouTube URLを登録できます。',
     adminFormHeading: '新しいサーバーを登録',
     adminSubmit: 'サーバーを保存',
-    adminListHeading: '登録済みサーバー一覧',
+    adminListHeading: '登録済みカスタムサーバー',
     adminSavedOk: 'サーバーを保存しました ✓',
     adminOpenEp: '再生',
     adminDelete: '削除',
     emptySearchTitle: '該当する作品が見つかりません',
-    emptySearchSub: '別のキーワードでお試しください。',
+    emptySearchSub: '別のジャンルやキーワードをお試しください。',
     emptyWatchlistTitle: 'マイリストは空です',
     emptyWatchlistSub: '気になる作品を保存してください。',
     epWord: '第',
-    footerNote: 'シンプルで静かな実運用対応アニメプラットフォーム'
+    toastSaved: 'マイリストに追加しました ✓',
+    toastRemoved: 'マイリストから削除しました',
+    toastServerSwitched: 'サーバー切替:',
+    subTag: '字幕',
+    footerNote: '鮮やかなブルーグラデーションと4つの主要無料公式サーバー',
+    genres: {
+      All: 'すべて',
+      Action: 'アクション',
+      Fantasy: 'ファンタジー',
+      Adventure: '冒険',
+      Drama: 'ドラマ',
+      Comedy: 'コメディ',
+      'Sci-Fi': 'SF',
+      Romance: 'ロマンス'
+    }
   }
 };
 
-// Arabic title enrichment + search query mapping for direct static AniList mode
 const ARABIC_TITLES = {
   52991: 'فريرين: ما وراء نهاية الرحلة',
   16498: 'هجوم العمالقة',
@@ -219,6 +263,8 @@ const ARABIC_SEARCH_MAP = {
   'الخيميائي': 'Fullmetal Alchemist'
 };
 
+const GENRE_KEYS = ['All', 'Action', 'Fantasy', 'Adventure', 'Drama', 'Comedy', 'Sci-Fi', 'Romance'];
+
 const ANILIST_ENDPOINT = 'https://graphql.anilist.co';
 const ANILIST_FIELDS = `
   id
@@ -240,35 +286,30 @@ const ANILIST_FIELDS = `
   streamingEpisodes { title thumbnail url site }
 `;
 
-const DEFAULT_STATIC_SERVERS = [
-  { id: 1, mal_id: 52991, episode_number: 1, language: 'jp', mode: 'sub', name: 'العرض الرسمي (YouTube Official)', stream_type: 'youtube', stream_url: 'Iwr1aLEDpe4', subtitle_url: '', max_quality: '1080p', region: 'YouTube Official' },
-  { id: 2, mal_id: 16498, episode_number: 1, language: 'jp', mode: 'sub', name: 'العرض الرسمي (YouTube Official)', stream_type: 'youtube', stream_url: 'LHtdKWJdif4', subtitle_url: '', max_quality: '1080p', region: 'YouTube Official' },
-  { id: 3, mal_id: 21, episode_number: 1, language: 'jp', mode: 'sub', name: 'العرض الرسمي (YouTube Official)', stream_type: 'youtube', stream_url: 'MCb13lbVGE0', subtitle_url: '', max_quality: '1080p', region: 'YouTube Official' },
-  { id: 4, mal_id: 38000, episode_number: 1, language: 'jp', mode: 'sub', name: 'العرض الرسمي (YouTube Official)', stream_type: 'youtube', stream_url: 'VQGCKyvzIM4', subtitle_url: '', max_quality: '1080p', region: 'YouTube Official' },
-  { id: 5, mal_id: 40748, episode_number: 1, language: 'jp', mode: 'sub', name: 'العرض الرسمي (YouTube Official)', stream_type: 'youtube', stream_url: '4A_X-Dvl0ws', subtitle_url: '', max_quality: '1080p', region: 'YouTube Official' }
-];
-
 const state = {
   backendAvailable: false,
   uiLang: 'ar',
   theme: 'dark',
   view: 'catalog',
   catalogTab: 'seasonal',
+  selectedGenre: 'All',
   page: 1,
   searchQuery: '',
   source: 'anilist',
   live: true,
   items: [],
+  heroIndex: 0,
+  heroTimer: null,
   watchlist: [],
   history: [],
   adminKeyRequired: false,
   currentAnime: null,
   currentEpisode: 1,
   episodes: [],
-  episodeServers: [],
+  customEpisodeServers: [],
   watchLang: 'ar',
   watchMode: 'sub',
-  activeServer: null,
+  activeServerKey: null,
   hlsInstance: null,
   lastHistorySaveAt: 0,
   detailCache: {}
@@ -299,6 +340,21 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+function showToast(message) {
+  const container = document.getElementById('toastContainer');
+  if (!container) return;
+  const el = document.createElement('div');
+  el.className = 'toast-item';
+  el.textContent = message;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(8px)';
+    el.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+    setTimeout(() => el.remove(), 260);
+  }, 2400);
+}
+
 function normalizeYouTubeId(input) {
   const str = String(input || '').trim();
   if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
@@ -312,9 +368,7 @@ function normalizeYouTubeId(input) {
     if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
     const match = parsed.pathname.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
     if (match) return match[1];
-  } catch {
-    // Ignore
-  }
+  } catch { /* ignore */ }
   return null;
 }
 
@@ -330,9 +384,7 @@ function lsGet(key, fallback) {
 function lsSet(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // Ignore quota errors
-  }
+  } catch { /* ignore */ }
 }
 
 function normalizeAniListItem(m) {
@@ -381,14 +433,102 @@ function translateArabicQuery(raw) {
   return trimmed;
 }
 
-// ==================== UNIFIED DATA ADAPTER (BACKEND OR DIRECT GITHUB PAGES) ====================
+// ==================== 4 PRIMARY FAMOUS FREE OFFICIAL SERVERS ====================
+/**
+ * Builds the 4 primary famous free & official anime streaming servers for any anime & episode,
+ * tailored to the chosen mode (Subtitled / Dubbed) and language (AR / EN / JP).
+ */
+function buildPrimaryFreeServers(anime, epNum, lang, mode) {
+  const titleQuery = encodeURIComponent(`${anime.title_english || anime.title} episode ${epNum}`);
+  const titleOnly = encodeURIComponent(anime.title_english || anime.title);
+  const arTitleQuery = encodeURIComponent(`${anime.title_ar || anime.title_english || anime.title} الحلقة ${epNum}`);
+
+  const directCrunchy = (anime.streaming || []).find((s) => /crunchyroll/i.test(s.name))?.url;
+  const directMuse = (anime.streaming || []).find((s) => /muse/i.test(s.name))?.url;
+  const directAniOne = (anime.streaming || []).find((s) => /ani-one|medialink/i.test(s.name))?.url;
+  const directTubi = (anime.streaming || []).find((s) => /tubi|pluto|youtube/i.test(s.name))?.url;
+
+  const isSub = mode === 'sub';
+  const modeTagAr = isSub ? 'مترجم' : 'مدبلج';
+  const langTag = lang === 'ar' ? 'العربية' : lang === 'en' ? 'English' : '日本語';
+
+  // Server 1: YouTube Official Embedded Player (plays directly inside OB ANIME with subtitles enabled in Sub mode)
+  const server1 = {
+    key: `primary-yt-${lang}-${mode}`,
+    isPrimary: true,
+    name: isSub ? '1. YouTube Official (المشغل المباشر • مترجم)' : '1. YouTube Official (المشغل المباشر • مدبلج)',
+    provider: 'YouTube Official',
+    stream_type: anime.trailer_youtube_id ? 'youtube' : 'official_link',
+    stream_url: anime.trailer_youtube_id || `https://www.youtube.com/results?search_query=${lang === 'ar' ? arTitleQuery : titleQuery}+official`,
+    language: lang,
+    mode,
+    max_quality: '1080p',
+    region: `مجاني رسمي • ${modeTagAr}`,
+    description: isSub
+      ? `مشاهدة مجانية رسمية عبر يوتيوب مع دعم الترجمة (${langTag}) بجودة عالية 1080p.`
+      : `مشاهدة المقاطع والحلقات الرسمية عبر يوتيوب (${langTag} — ${modeTagAr}).`
+  };
+
+  // Server 2: Muse Asia Official (Famous 100% Free Licensed Anime Channel on YouTube — Subtitled)
+  const server2 = {
+    key: `primary-muse-${lang}-${mode}`,
+    isPrimary: true,
+    name: '2. Muse Asia Official (مجاني • مترجم)',
+    provider: 'Muse Asia Official',
+    stream_type: 'official_link',
+    stream_url: directMuse || `https://www.youtube.com/@MuseAsia/search?query=${titleOnly}`,
+    language: lang,
+    mode,
+    max_quality: '1080p',
+    region: `قناة رسمية مجانية • ${modeTagAr}`,
+    description: 'أشهر قناة أنمي رسمية ومجانية بالكامل على يوتيوب بدقة 1080p Full HD مع ترجمة متعددة اللغات.'
+  };
+
+  // Server 3: Ani-One Asia Official (Famous 100% Free Licensed Anime Channel on YouTube — Subtitled)
+  const server3 = {
+    key: `primary-anione-${lang}-${mode}`,
+    isPrimary: true,
+    name: '3. Ani-One Official (مجاني • مترجم)',
+    provider: 'Ani-One Official',
+    stream_type: 'official_link',
+    stream_url: directAniOne || `https://www.youtube.com/@AniOneAsia/search?query=${titleOnly}`,
+    language: lang,
+    mode,
+    max_quality: '1080p',
+    region: `بث رسمي مجاني • ${modeTagAr}`,
+    description: 'منصة Ani-One الرسمية المجانية لبث حلقات الأنمي المرخصة بجودة عالية وترجمة احترافية.'
+  };
+
+  // Server 4: Crunchyroll Official (Subtitled AR/EN) or Spacetoon Go / Tubi (Arabic Dubbed / Free Official)
+  const isArabicDub = lang === 'ar' && !isSub;
+  const server4 = {
+    key: `primary-cr-${lang}-${mode}`,
+    isPrimary: true,
+    name: isArabicDub
+      ? '4. Spacetoon Official (عربي مدبلج رسمي)'
+      : '4. Crunchyroll Official (مترجم عربي / عالمي)',
+    provider: isArabicDub ? 'Spacetoon Official' : 'Crunchyroll Official',
+    stream_type: 'official_link',
+    stream_url: isArabicDub
+      ? `https://www.youtube.com/@Spacetoon/search?query=${encodeURIComponent(anime.title_ar || anime.title)}`
+      : (directCrunchy || directTubi || `https://www.crunchyroll.com/search?q=${titleOnly}`),
+    language: lang,
+    mode,
+    max_quality: '4K / 1080p',
+    region: isArabicDub ? 'دبلجة عربية رسمية' : `ترجمة رسمية • ${langTag}`,
+    description: isArabicDub
+      ? 'الوصول السريع إلى مكتبة سبيستون الرسمية للأعمال المدبلجة باللغة العربية.'
+      : 'أكبر منصة أنمي رسمية عالمياً مع ترجمة عربية وإنجليزية رسمية وجودة عالية.'
+  };
+
+  return [server1, server2, server3, server4];
+}
+
+// ==================== UNIFIED DATA ADAPTER ====================
 async function apiJson(url, options = {}) {
   const res = await fetch(url, {
     ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(options.headers || {})
-    }
+    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
@@ -402,7 +542,6 @@ async function fetchCatalogData(tab, page, query) {
     return apiJson(`./api/anime/search?q=${encodeURIComponent(query)}&page=${page}`);
   }
 
-  // Direct Live AniList Mode (GitHub Pages)
   const sort = tab === 'seasonal'
     ? ['TRENDING_DESC', 'POPULARITY_DESC']
     : tab === 'search'
@@ -464,21 +603,23 @@ async function fetchAnimeDetailAndEpisodes(malId) {
   return { item, episodes };
 }
 
-async function fetchServersForEpisode(malId, epNum) {
+async function fetchCustomServersForEpisode(malId, epNum) {
   if (state.backendAvailable) {
     const res = await apiJson(`./api/servers/${malId}/${epNum}`);
-    return res.servers || [];
+    return (res.servers || []).map((s) => ({ ...s, key: `custom-${s.id}`, isPrimary: false }));
   }
-  const all = lsGet('ob_anime_servers', DEFAULT_STATIC_SERVERS);
-  return all.filter((s) => Number(s.mal_id) === Number(malId) && Number(s.episode_number) === Number(epNum));
+  const all = lsGet('ob_anime_custom_servers_v3', []);
+  return all
+    .filter((s) => Number(s.mal_id) === Number(malId) && Number(s.episode_number) === Number(epNum))
+    .map((s) => ({ ...s, key: `custom-${s.id}`, isPrimary: false }));
 }
 
-async function fetchAllServers() {
+async function fetchAllCustomServers() {
   if (state.backendAvailable) {
     const res = await apiJson('./api/admin/servers');
     return res.servers || [];
   }
-  return lsGet('ob_anime_servers', DEFAULT_STATIC_SERVERS);
+  return lsGet('ob_anime_custom_servers_v3', []);
 }
 
 async function createServerRecord(payload, adminKey) {
@@ -486,7 +627,7 @@ async function createServerRecord(payload, adminKey) {
     const headers = adminKey ? { 'X-Admin-Key': adminKey } : {};
     return apiJson('./api/admin/servers', { method: 'POST', headers, body: JSON.stringify(payload) });
   }
-  const all = lsGet('ob_anime_servers', DEFAULT_STATIC_SERVERS);
+  const all = lsGet('ob_anime_custom_servers_v3', []);
   let streamUrl = payload.stream_url;
   if (payload.stream_type === 'youtube') {
     const ytId = normalizeYouTubeId(streamUrl);
@@ -496,7 +637,7 @@ async function createServerRecord(payload, adminKey) {
   const nextId = all.reduce((m, s) => Math.max(m, Number(s.id) || 0), 0) + 1;
   const created = { ...payload, id: nextId, stream_url: streamUrl };
   all.unshift(created);
-  lsSet('ob_anime_servers', all);
+  lsSet('ob_anime_custom_servers_v3', all);
   return { server: created };
 }
 
@@ -505,8 +646,8 @@ async function deleteServerRecord(id, adminKey) {
     const headers = adminKey ? { 'X-Admin-Key': adminKey } : {};
     return apiJson(`./api/admin/servers/${id}`, { method: 'DELETE', headers });
   }
-  const all = lsGet('ob_anime_servers', DEFAULT_STATIC_SERVERS).filter((s) => Number(s.id) !== Number(id));
-  lsSet('ob_anime_servers', all);
+  const all = lsGet('ob_anime_custom_servers_v3', []).filter((s) => Number(s.id) !== Number(id));
+  lsSet('ob_anime_custom_servers_v3', all);
   return { deleted: true };
 }
 
@@ -523,8 +664,9 @@ async function loadUserCollections() {
 }
 
 async function toggleWatchlist(anime) {
+  const alreadySaved = isSaved(anime.mal_id);
   if (state.backendAvailable) {
-    if (isSaved(anime.mal_id)) {
+    if (alreadySaved) {
       const res = await apiJson(`./api/watchlist/${anime.mal_id}`, { method: 'DELETE' });
       state.watchlist = res.items || [];
     } else {
@@ -543,7 +685,7 @@ async function toggleWatchlist(anime) {
       state.watchlist = res.items || [];
     }
   } else {
-    if (isSaved(anime.mal_id)) {
+    if (alreadySaved) {
       state.watchlist = state.watchlist.filter((w) => Number(w.mal_id) !== Number(anime.mal_id));
     } else {
       state.watchlist.unshift({
@@ -558,6 +700,7 @@ async function toggleWatchlist(anime) {
     }
     lsSet('ob_anime_watchlist_v2', state.watchlist);
   }
+  showToast(alreadySaved ? t('toastRemoved') : t('toastSaved'));
   updateWatchlistBadge();
   if (state.view === 'catalog') {
     if (state.catalogTab === 'watchlist') loadCatalog();
@@ -593,7 +736,7 @@ async function saveWatchProgress(progressSec, durationSec) {
   }
 }
 
-// ==================== LOCALIZATION & THEME ====================
+// ==================== UI CHROME & HERO CAROUSEL ====================
 function applyUiChrome() {
   document.documentElement.lang = state.uiLang;
   document.documentElement.dir = t('dir');
@@ -607,9 +750,7 @@ function applyUiChrome() {
     if (nav === 'seasonal') btn.textContent = t('navSeasonal');
     if (nav === 'top') btn.textContent = t('navTop');
     if (nav === 'admin') btn.textContent = t('navAdmin');
-    if (nav === 'watchlist') {
-      btn.querySelector('.nav-watchlist-text').textContent = t('navWatchlist');
-    }
+    if (nav === 'watchlist') btn.querySelector('.nav-watchlist-text').textContent = t('navWatchlist');
     const isActive =
       (state.view === 'admin' && nav === 'admin') ||
       (state.view === 'catalog' && state.catalogTab === nav);
@@ -657,8 +798,95 @@ function isSaved(malId) {
   return state.watchlist.some((w) => Number(w.mal_id) === Number(malId));
 }
 
+function stopHeroAutoRotate() {
+  if (state.heroTimer) {
+    clearInterval(state.heroTimer);
+    state.heroTimer = null;
+  }
+}
+
+function startHeroAutoRotate() {
+  stopHeroAutoRotate();
+  const slidesCount = Math.min(5, state.items.length);
+  if (slidesCount <= 1) return;
+  state.heroTimer = setInterval(() => {
+    if (state.view !== 'catalog') return;
+    state.heroIndex = (state.heroIndex + 1) % slidesCount;
+    renderHeroSlide();
+  }, 5500);
+}
+
+function renderHeroSlide() {
+  const slides = state.items.slice(0, 5);
+  const heroCard = document.getElementById('heroCard');
+  const showHero = (state.catalogTab === 'seasonal' || state.catalogTab === 'top') && state.page === 1 && slides.length > 0;
+  heroCard.classList.toggle('hidden', !showHero);
+  if (!showHero) {
+    stopHeroAutoRotate();
+    return;
+  }
+
+  const idx = state.heroIndex % slides.length;
+  const hero = slides[idx];
+  const heroImg = document.getElementById('heroBg');
+  const fallbackSrc = (hero.fallback_poster || './assets/anime_silent_rain.jpg').replace(/^\//, './');
+  heroImg.style.opacity = '0.35';
+  heroImg.src = hero.banner_url || hero.poster_url || fallbackSrc;
+  heroImg.onload = () => { heroImg.style.opacity = '1'; };
+  heroImg.onerror = () => { heroImg.src = fallbackSrc; heroImg.style.opacity = '1'; };
+
+  document.getElementById('heroScore').textContent = hero.score ? `★ ${Number(hero.score).toFixed(2)}` : 'HD';
+  document.getElementById('heroYear').textContent = hero.year || '';
+  document.getElementById('heroEps').textContent = hero.episodes ? `${hero.episodes} EP` : '';
+  document.getElementById('heroStudio').textContent = (hero.studios || []).slice(0, 1).join('');
+  document.getElementById('heroTitle').textContent = getDisplayTitle(hero);
+  document.getElementById('heroSubTitle').textContent = hero.title_japanese || hero.title;
+  document.getElementById('heroSynopsis').textContent = getDisplaySynopsis(hero);
+  document.getElementById('heroWatchBtn').textContent = t('watchNow');
+  document.getElementById('heroSaveBtn').textContent = isSaved(hero.mal_id) ? t('saved') : t('save');
+  document.getElementById('heroWatchBtn').onclick = () => openWatchRoom(hero.mal_id, 1);
+  document.getElementById('heroSaveBtn').onclick = () => toggleWatchlist(hero);
+
+  const dotsWrap = document.getElementById('heroDots');
+  dotsWrap.innerHTML = '';
+  slides.forEach((s, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = `hero-dot ${i === idx ? 'active' : ''}`;
+    dot.setAttribute('aria-label', getDisplayTitle(s));
+    dot.addEventListener('click', () => {
+      state.heroIndex = i;
+      renderHeroSlide();
+      startHeroAutoRotate();
+    });
+    dotsWrap.appendChild(dot);
+  });
+}
+
+function renderGenreChips() {
+  const strip = document.getElementById('genreStrip');
+  const show = state.catalogTab !== 'watchlist';
+  strip.classList.toggle('hidden', !show);
+  if (!show) return;
+
+  strip.innerHTML = '';
+  GENRE_KEYS.forEach((gk) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `genre-chip ${state.selectedGenre === gk ? 'active' : ''}`;
+    btn.textContent = I18N[state.uiLang].genres[gk] || gk;
+    btn.addEventListener('click', () => {
+      state.selectedGenre = gk;
+      renderGenreChips();
+      renderAnimeGridOnly();
+    });
+    strip.appendChild(btn);
+  });
+}
+
 function switchView(viewName) {
   if (state.view === 'watch' && viewName !== 'watch') stopPlayer();
+  if (viewName !== 'catalog') stopHeroAutoRotate();
   state.view = viewName;
   document.getElementById('catalogView').classList.toggle('hidden', viewName !== 'catalog');
   document.getElementById('watchView').classList.toggle('hidden', viewName !== 'watch');
@@ -678,6 +906,7 @@ function showCatalogSkeleton() {
 
 async function loadCatalog() {
   switchView('catalog');
+  state.heroIndex = 0;
   if (state.catalogTab === 'watchlist') {
     state.items = state.watchlist.map((w) => ({
       mal_id: w.mal_id,
@@ -688,7 +917,8 @@ async function loadCatalog() {
       fallback_poster: './assets/anime_silent_rain.jpg',
       score: w.score,
       year: w.year,
-      episodes: w.episodes
+      episodes: w.episodes,
+      genres: []
     }));
     renderCatalog();
     return;
@@ -719,8 +949,6 @@ function renderCatalog() {
   else if (state.source === 'cache') statusEl.textContent = t('liveCache');
   else statusEl.textContent = t('liveOffline');
 
-  document.getElementById('catalogStats').textContent = `${state.items.length} anime`;
-
   const titleEl = document.getElementById('catalogTitle');
   const subEl = document.getElementById('catalogSub');
   if (state.catalogTab === 'seasonal') {
@@ -743,35 +971,25 @@ function renderCatalog() {
   document.getElementById('prevPageBtn').disabled = state.page <= 1;
   document.getElementById('nextPageBtn').disabled = !state.live || state.items.length < 15;
 
-  const heroCard = document.getElementById('heroCard');
-  const showHero = (state.catalogTab === 'seasonal' || state.catalogTab === 'top') && state.page === 1 && state.items.length > 0;
-  heroCard.classList.toggle('hidden', !showHero);
-  if (showHero) {
-    const hero = state.items[0];
-    const heroImg = document.getElementById('heroBg');
-    const fallbackSrc = (hero.fallback_poster || './assets/anime_silent_rain.jpg').replace(/^\//, './');
-    heroImg.src = hero.banner_url || hero.poster_url || fallbackSrc;
-    heroImg.onerror = () => { heroImg.src = fallbackSrc; };
-    document.getElementById('heroScore').textContent = hero.score ? `★ ${Number(hero.score).toFixed(2)}` : 'HD';
-    document.getElementById('heroYear').textContent = hero.year || '';
-    document.getElementById('heroEps').textContent = hero.episodes ? `${hero.episodes} EP` : '';
-    document.getElementById('heroStudio').textContent = (hero.studios || []).slice(0, 1).join('');
-    document.getElementById('heroTitle').textContent = getDisplayTitle(hero);
-    document.getElementById('heroSubTitle').textContent = hero.title_japanese || hero.title;
-    document.getElementById('heroSynopsis').textContent = getDisplaySynopsis(hero);
-    document.getElementById('heroWatchBtn').textContent = t('watchNow');
-    document.getElementById('heroSaveBtn').textContent = isSaved(hero.mal_id) ? t('saved') : t('save');
-    document.getElementById('heroWatchBtn').onclick = () => openWatchRoom(hero.mal_id, 1);
-    document.getElementById('heroSaveBtn').onclick = () => toggleWatchlist(hero);
-  }
-
+  renderHeroSlide();
+  startHeroAutoRotate();
   renderHistoryStrip();
+  renderGenreChips();
+  renderAnimeGridOnly();
+}
+
+function renderAnimeGridOnly() {
+  const visibleItems = state.selectedGenre === 'All' || state.catalogTab === 'watchlist'
+    ? state.items
+    : state.items.filter((a) => (a.genres || []).some((g) => g.toLowerCase() === state.selectedGenre.toLowerCase()));
+
+  document.getElementById('catalogStats').textContent = `${visibleItems.length} ANIME • 4 SERVERS`;
 
   const grid = document.getElementById('animeGrid');
   const empty = document.getElementById('catalogEmpty');
   grid.innerHTML = '';
 
-  if (state.items.length === 0) {
+  if (visibleItems.length === 0) {
     grid.classList.add('hidden');
     empty.classList.remove('hidden');
     document.getElementById('emptyTitle').textContent = state.catalogTab === 'watchlist' ? t('emptyWatchlistTitle') : t('emptySearchTitle');
@@ -782,10 +1000,11 @@ function renderCatalog() {
   empty.classList.add('hidden');
   grid.classList.remove('hidden');
 
-  for (const anime of state.items) {
+  visibleItems.forEach((anime, index) => {
     const saved = isSaved(anime.mal_id);
     const card = document.createElement('article');
     card.className = 'anime-card';
+    card.style.animationDelay = `${Math.min(index * 42, 420)}ms`;
     const fallbackSrc = (anime.fallback_poster || './assets/anime_silent_rain.jpg').replace(/^\//, './');
     const posterSrc = anime.poster_url || fallbackSrc;
 
@@ -793,11 +1012,17 @@ function renderCatalog() {
       <div class="poster-box">
         <img src="${escapeHtml(posterSrc)}" alt="${escapeHtml(getDisplayTitle(anime))}" loading="lazy" />
         ${anime.score ? `<span class="poster-score">★ ${Number(anime.score).toFixed(1)}</span>` : ''}
+        <span class="poster-sub-tag">${escapeHtml(t('subTag'))} • HD</span>
         <button type="button" class="poster-save-btn" aria-label="${escapeHtml(t('save'))}">
           <svg viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8">
             <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"></path>
           </svg>
         </button>
+        <div class="poster-play-overlay">
+          <span class="poster-play-circle">
+            <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+          </span>
+        </div>
       </div>
       <h3 class="card-title">${escapeHtml(getDisplayTitle(anime))}</h3>
       <p class="card-meta">
@@ -824,7 +1049,7 @@ function renderCatalog() {
     });
 
     grid.appendChild(card);
-  }
+  });
 }
 
 function renderHistoryStrip() {
@@ -853,36 +1078,26 @@ function renderHistoryStrip() {
   }
 }
 
-// ==================== WATCH ROOM & REAL MULTI-ENGINE PLAYER ====================
+// ==================== WATCH ROOM & 4 PRIMARY FREE SERVERS ====================
 async function openWatchRoom(malId, epNum = 1) {
   switchView('watch');
   state.currentEpisode = Number(epNum) || 1;
-  state.activeServer = null;
+  state.activeServerKey = null;
   stopPlayer();
 
   try {
-    const [{ item, episodes }, servers] = await Promise.all([
+    const [{ item, episodes }, customServers] = await Promise.all([
       fetchAnimeDetailAndEpisodes(malId),
-      fetchServersForEpisode(malId, state.currentEpisode)
+      fetchCustomServersForEpisode(malId, state.currentEpisode)
     ]);
 
     state.currentAnime = item;
     state.episodes = episodes;
-    state.episodeServers = servers;
-
-    if (state.episodeServers.length > 0) {
-      const exact = state.episodeServers.find(
-        (s) => s.language === state.watchLang && s.mode === state.watchMode
-      );
-      if (!exact) {
-        state.watchLang = state.episodeServers[0].language;
-        state.watchMode = state.episodeServers[0].mode;
-      }
-    }
+    state.customEpisodeServers = customServers;
 
     renderWatchDetails();
     renderEpisodesList();
-    renderServerControlsAndPlay();
+    renderServerControlsAndPlay(false);
     saveWatchProgress(0, 0);
   } catch (err) {
     console.error(err);
@@ -892,12 +1107,13 @@ async function openWatchRoom(malId, epNum = 1) {
 async function switchEpisode(epNum) {
   if (!state.currentAnime) return;
   state.currentEpisode = Number(epNum);
+  state.activeServerKey = null;
   stopPlayer();
   try {
-    state.episodeServers = await fetchServersForEpisode(state.currentAnime.mal_id, state.currentEpisode);
+    state.customEpisodeServers = await fetchCustomServersForEpisode(state.currentAnime.mal_id, state.currentEpisode);
     renderWatchDetails();
     renderEpisodesList();
-    renderServerControlsAndPlay();
+    renderServerControlsAndPlay(true);
     saveWatchProgress(0, 0);
   } catch (err) {
     console.error(err);
@@ -921,23 +1137,85 @@ function stopPlayer() {
   yt.classList.add('hidden');
 
   document.getElementById('hlsBar').classList.add('hidden');
-  document.getElementById('noStreamOverlay').classList.add('hidden');
+  document.getElementById('externalServerStage').classList.add('hidden');
 }
 
-function playServer(server) {
+function showConnectingPulse(serverName) {
+  const loader = document.getElementById('playerConnecting');
+  document.getElementById('playerConnectingText').textContent = `${t('connectingTo')} ${serverName}...`;
+  loader.classList.remove('hidden');
+  clearTimeout(window.__obConnectTimer);
+  window.__obConnectTimer = setTimeout(() => {
+    loader.classList.add('hidden');
+  }, 280);
+}
+
+function activateServer(server, announce = false) {
   stopPlayer();
-  state.activeServer = server;
+  state.activeServerKey = server.key;
+  showConnectingPulse(server.name);
+
   const langLabel = server.language === 'ar' ? 'العربية' : server.language === 'en' ? 'English' : '日本語';
   const modeLabel = server.mode === 'dub' ? t('dub') : t('sub');
   document.getElementById('watchActivePill').textContent = `${langLabel} • ${modeLabel} • ${server.max_quality}`;
 
+  if (announce) {
+    showToast(`${t('toastServerSwitched')} ${server.provider || server.name}`);
+  }
+
+  // Case 1: Official YouTube embedded player (with subtitles parameter enabled for Sub mode)
   if (server.stream_type === 'youtube') {
     const yt = document.getElementById('ytFrame');
-    yt.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(server.stream_url)}?rel=0&modestbranding=1`;
+    const subParams = server.mode === 'sub' ? `&cc_load_policy=1&hl=${encodeURIComponent(server.language === 'jp' ? 'ja' : server.language)}` : '';
+    yt.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(server.stream_url)}?rel=0&modestbranding=1${subParams}`;
     yt.classList.remove('hidden');
     return;
   }
 
+  // Case 2: Famous Free Official External Server (Muse Asia / Ani-One / Crunchyroll / Spacetoon)
+  if (server.stream_type === 'official_link') {
+    const anime = state.currentAnime;
+    const stage = document.getElementById('externalServerStage');
+    const bg = document.getElementById('externalStageBg');
+    const fallbackSrc = (anime?.fallback_poster || './assets/anime_silent_rain.jpg').replace(/^\//, './');
+    bg.src = anime?.banner_url || anime?.poster_url || fallbackSrc;
+    bg.onerror = () => { bg.src = fallbackSrc; };
+
+    document.getElementById('externalStageBadge').textContent = `${server.provider} • ${modeLabel} (${langLabel}) • ${server.max_quality}`;
+    document.getElementById('noStreamTitle').textContent = `${getDisplayTitle(anime)} — ${t('epWord')} ${state.currentEpisode}`;
+    document.getElementById('noStreamDesc').textContent = server.description || '';
+
+    const actions = document.getElementById('noStreamActions');
+    actions.innerHTML = '';
+
+    const watchLink = document.createElement('a');
+    watchLink.className = 'btn btn-primary';
+    watchLink.href = server.stream_url;
+    watchLink.target = '_blank';
+    watchLink.rel = 'noopener noreferrer';
+    watchLink.textContent = `${t('openFreeWatch')} (${server.provider})`;
+    actions.appendChild(watchLink);
+
+    if (anime && anime.trailer_youtube_id) {
+      const trailerBtn = document.createElement('button');
+      trailerBtn.type = 'button';
+      trailerBtn.className = 'btn btn-ghost-light btn-sm';
+      trailerBtn.textContent = t('playOfficialTrailer');
+      trailerBtn.addEventListener('click', () => {
+        activateServer({
+          ...server,
+          stream_type: 'youtube',
+          stream_url: anime.trailer_youtube_id
+        }, false);
+      });
+      actions.appendChild(trailerBtn);
+    }
+
+    stage.classList.remove('hidden');
+    return;
+  }
+
+  // Case 3: Direct HLS (.m3u8) or MP4 inside real HTML5 Video Player with WebVTT subtitles
   const video = document.getElementById('nativeVideo');
   video.classList.remove('hidden');
 
@@ -1001,45 +1279,9 @@ function renderHlsLevels(hls, levels) {
   });
 }
 
-function showNoStreamState() {
-  stopPlayer();
-  const anime = state.currentAnime;
-  document.getElementById('watchActivePill').textContent = `${t('epWord')} ${state.currentEpisode}`;
-  document.getElementById('noStreamTitle').textContent = t('noStreamTitle');
-  document.getElementById('noStreamDesc').textContent = t('noStreamDesc');
+function renderServerControlsAndPlay(announce = false) {
+  if (!state.currentAnime) return;
 
-  const actions = document.getElementById('noStreamActions');
-  actions.innerHTML = '';
-
-  if (anime && anime.trailer_youtube_id) {
-    const trailerBtn = document.createElement('button');
-    trailerBtn.type = 'button';
-    trailerBtn.className = 'btn btn-primary btn-sm';
-    trailerBtn.textContent = t('playOfficialTrailer');
-    trailerBtn.addEventListener('click', () => {
-      playServer({
-        name: 'Official Trailer',
-        language: 'jp',
-        mode: 'sub',
-        stream_type: 'youtube',
-        stream_url: anime.trailer_youtube_id,
-        max_quality: '1080p'
-      });
-    });
-    actions.appendChild(trailerBtn);
-  }
-
-  const addBtn = document.createElement('button');
-  addBtn.type = 'button';
-  addBtn.className = 'btn btn-ghost-light btn-sm';
-  addBtn.textContent = t('addServerForEp');
-  addBtn.addEventListener('click', () => openAdminPrefilled(anime.mal_id, state.currentEpisode));
-  actions.appendChild(addBtn);
-
-  document.getElementById('noStreamOverlay').classList.remove('hidden');
-}
-
-function renderServerControlsAndPlay() {
   document.querySelectorAll('.watch-mode-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.watchmode === state.watchMode);
   });
@@ -1047,40 +1289,39 @@ function renderServerControlsAndPlay() {
     btn.classList.toggle('active', btn.dataset.watchlang === state.watchLang);
   });
 
-  const matching = state.episodeServers.filter(
+  // Combine custom admin servers for this language/mode + 4 famous primary free official servers
+  const customMatching = state.customEpisodeServers.filter(
     (s) => s.language === state.watchLang && s.mode === state.watchMode
   );
+  const primaryServers = buildPrimaryFreeServers(
+    state.currentAnime,
+    state.currentEpisode,
+    state.watchLang,
+    state.watchMode
+  );
+  const allServers = [...customMatching, ...primaryServers];
 
-  document.getElementById('serverCountInfo').textContent = `${matching.length} / ${state.episodeServers.length}`;
+  document.getElementById('serverCountInfo').textContent = `${allServers.length} SERVERS`;
+
+  const chosen = allServers.find((s) => s.key === state.activeServerKey) || allServers[0];
+  activateServer(chosen, announce);
+
   const grid = document.getElementById('serversGrid');
   grid.innerHTML = '';
 
-  if (matching.length === 0) {
-    const note = document.createElement('p');
-    note.className = 'muted-text text-xs';
-    note.style.margin = '0';
-    note.textContent = t('noServersForFilter');
-    grid.appendChild(note);
-    showNoStreamState();
-    return;
-  }
-
-  const chosen = matching.find((s) => state.activeServer && s.id === state.activeServer.id) || matching[0];
-  playServer(chosen);
-
-  for (const srv of matching) {
+  for (const srv of allServers) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `server-card-btn ${chosen.id === srv.id ? 'active' : ''}`;
+    btn.className = `server-card-btn ${chosen.key === srv.key ? 'active' : ''}`;
     btn.innerHTML = `
-      <div>
+      <div style="min-width:0">
         <div class="server-card-name">${escapeHtml(srv.name)}</div>
-        <div class="server-card-meta">${escapeHtml(srv.stream_type.toUpperCase())} • ${escapeHtml(srv.region || 'CDN')}</div>
+        <div class="server-card-meta">${escapeHtml(srv.region || srv.stream_type.toUpperCase())}</div>
       </div>
       <span class="meta-pill mono">${escapeHtml(srv.max_quality)}</span>
     `;
     btn.addEventListener('click', () => {
-      playServer(srv);
+      activateServer(srv, true);
       grid.querySelectorAll('.server-card-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
     });
@@ -1153,7 +1394,7 @@ function openAdminPrefilled(malId, epNum) {
 
 async function loadAdminServers() {
   try {
-    const servers = await fetchAllServers();
+    const servers = await fetchAllCustomServers();
     document.getElementById('adminServerCount').textContent = `${servers.length}`;
     const wrap = document.getElementById('adminServersList');
     wrap.innerHTML = '';
@@ -1197,6 +1438,7 @@ async function loadAdminServers() {
 // ==================== EVENT WIRING ====================
 document.getElementById('brandBtn').addEventListener('click', () => {
   state.catalogTab = 'seasonal';
+  state.selectedGenre = 'All';
   state.page = 1;
   state.searchQuery = '';
   document.getElementById('searchInput').value = '';
@@ -1212,6 +1454,7 @@ document.querySelectorAll('.nav-btn').forEach((btn) => {
       return;
     }
     state.catalogTab = nav;
+    state.selectedGenre = 'All';
     state.page = 1;
     loadCatalog();
   });
@@ -1225,7 +1468,7 @@ document.querySelectorAll('[data-uilang]').forEach((btn) => {
     if (state.view === 'watch') {
       renderWatchDetails();
       renderEpisodesList();
-      renderServerControlsAndPlay();
+      renderServerControlsAndPlay(false);
     }
     if (state.view === 'admin') loadAdminServers();
   });
@@ -1236,11 +1479,15 @@ document.getElementById('themeToggleBtn').addEventListener('click', () => {
   applyUiChrome();
 });
 
+document.getElementById('heroCard').addEventListener('mouseenter', stopHeroAutoRotate);
+document.getElementById('heroCard').addEventListener('mouseleave', startHeroAutoRotate);
+
 document.getElementById('searchForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const q = document.getElementById('searchInput').value.trim();
   if (!q) return;
   state.catalogTab = 'search';
+  state.selectedGenre = 'All';
   state.searchQuery = q;
   state.page = 1;
   loadCatalog();
@@ -1264,22 +1511,22 @@ document.getElementById('backBtn').addEventListener('click', () => {
 });
 
 document.getElementById('addServerForEpBtn').addEventListener('click', () => {
-  if (state.currentAnime) {
-    openAdminPrefilled(state.currentAnime.mal_id, state.currentEpisode);
-  }
+  if (state.currentAnime) openAdminPrefilled(state.currentAnime.mal_id, state.currentEpisode);
 });
 
 document.querySelectorAll('.watch-mode-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     state.watchMode = btn.dataset.watchmode;
-    renderServerControlsAndPlay();
+    state.activeServerKey = null;
+    renderServerControlsAndPlay(true);
   });
 });
 
 document.querySelectorAll('.watch-lang-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     state.watchLang = btn.dataset.watchlang;
-    renderServerControlsAndPlay();
+    state.activeServerKey = null;
+    renderServerControlsAndPlay(true);
   });
 });
 
@@ -1323,6 +1570,7 @@ document.getElementById('adminServerForm').addEventListener('submit', async (e) 
     await createServerRecord(payload, key);
     fb.style.color = 'var(--success)';
     fb.textContent = t('adminSavedOk');
+    showToast(t('adminSavedOk'));
     document.getElementById('fName').value = '';
     document.getElementById('fUrl').value = '';
     document.getElementById('fSubUrl').value = '';
@@ -1331,6 +1579,15 @@ document.getElementById('adminServerForm').addEventListener('submit', async (e) 
     fb.style.color = 'var(--danger)';
     fb.textContent = err.message;
   }
+});
+
+// Floating Scroll-to-Top button
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+window.addEventListener('scroll', () => {
+  scrollTopBtn.classList.toggle('hidden', window.scrollY < 320);
+}, { passive: true });
+scrollTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
 // ==================== BOOTSTRAP ====================
