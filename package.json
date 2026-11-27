@@ -1,0 +1,15 @@
+{
+  "name": "ob-anime",
+  "version": "1.0.0",
+  "description": "OB ANIME — Real full-stack anime streaming platform with live MyAnimeList/AniList catalog, HLS/MP4/Official YouTube player, multi-language (AR/EN/JP) Dub & Sub servers, SQLite database, and Admin Server Manager.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT"
+}

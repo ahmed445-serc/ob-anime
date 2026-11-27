@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OB ANIME — منصة الأنمي الحقيقية</title>
+  <meta name="description" content="OB ANIME — منصة أنمي هادئة وبسيطة بمكتبة حقيقية متجددة تلقائياً ومشغل عالي الجودة متعدد السيرفرات (عربي، إنجليزي، ياباني — مدبلج ومترجم)." />
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- Optional HLS.js for adaptive .m3u8 playback in Chrome/Firefox/Edge (falls back cleanly to native HLS on Safari) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+</head>
+<body>
+
+  <!-- Calm Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button id="brandBtn" type="button" class="brand-btn">
+        <span class="brand-mark">OB</span>
+        <span class="brand-text">
+          <span class="brand-title">OB ANIME</span>
+          <span class="brand-sub">オービーアニメ</span>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <button data-nav="seasonal" type="button" class="nav-btn active"></button>
+        <button data-nav="top" type="button" class="nav-btn"></button>
+        <button data-nav="watchlist" type="button" class="nav-btn">
+          <span class="nav-watchlist-text"></span>
+          <span id="watchlistBadge" class="badge hidden">0</span>
+        </button>
+        <button data-nav="admin" type="button" class="nav-btn"></button>
+      </nav>
+
+      <div class="header-actions">
+        <form id="searchForm" class="search-form" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+          </svg>
+          <input id="searchInput" type="search" autocomplete="off" />
+        </form>
+
+        <div class="seg-group" role="group" aria-label="لغة الواجهة">
+          <button data-uilang="ar" type="button" class="seg-btn active">ع</button>
+          <button data-uilang="en" type="button" class="seg-btn">EN</button>
+          <button data-uilang="jp" type="button" class="seg-btn">日</button>
+        </div>
+
+        <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="تبديل المظهر" title="تبديل المظهر">
+          <svg id="sunIcon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round"></path>
+          </svg>
+          <svg id="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <!-- ==================== VIEW 1: LIVE CATALOG ==================== -->
+    <section id="catalogView" class="view-section">
+
+      <!-- Live Source Status Bar -->
+      <div class="status-strip">
+        <div class="status-pill">
+          <span id="liveDot" class="status-dot"></span>
+          <span id="liveStatusText"></span>
+        </div>
+        <div id="catalogStats" class="muted-text text-xs"></div>
+      </div>
+
+      <!-- Hero Spotlight -->
+      <div id="heroCard" class="hero-card hidden">
+        <img id="heroBg" class="hero-bg" src="" alt="" />
+        <div class="hero-scrim"></div>
+        <div class="hero-body">
+          <div class="hero-meta">
+            <span id="heroScore" class="meta-chip"></span>
+            <span id="heroYear"></span>
+            <span id="heroEps"></span>
+            <span id="heroStudio"></span>
+          </div>
+          <h1 id="heroTitle" class="hero-title"></h1>
+          <p id="heroSubTitle" class="hero-subtitle"></p>
+          <p id="heroSynopsis" class="hero-synopsis"></p>
+          <div class="hero-actions">
+            <button id="heroWatchBtn" type="button" class="btn btn-primary"></button>
+            <button id="heroSaveBtn" type="button" class="btn btn-ghost-light"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continue Watching Strip (from SQLite history) -->
+      <div id="historySection" class="block-section hidden">
+        <div class="section-head">
+          <h2 id="historyHeading" class="section-title"></h2>
+        </div>
+        <div id="historyRow" class="history-row"></div>
+      </div>
+
+      <!-- Catalog Section Heading & Controls -->
+      <div class="section-head catalog-head">
+        <div>
+          <h2 id="catalogTitle" class="section-title"></h2>
+          <p id="catalogSub" class="muted-text text-xs"></p>
+        </div>
+        <div id="paginationWrap" class="pagination-wrap">
+          <button id="prevPageBtn" type="button" class="btn btn-outline btn-sm"></button>
+          <span id="pageIndicator" class="text-xs muted-text mono">1</span>
+          <button id="nextPageBtn" type="button" class="btn btn-outline btn-sm"></button>
+        </div>
+      </div>
+
+      <!-- Loading Skeleton -->
+      <div id="catalogLoader" class="anime-grid hidden"></div>
+
+      <!-- Real Anime Grid -->
+      <div id="animeGrid" class="anime-grid"></div>
+
+      <!-- Empty State -->
+      <div id="catalogEmpty" class="empty-box hidden">
+        <p id="emptyTitle" class="empty-title"></p>
+        <p id="emptySub" class="muted-text text-xs"></p>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: WATCH ROOM ==================== -->
+    <section id="watchView" class="view-section hidden">
+
+      <div class="watch-topbar">
+        <button id="backBtn" type="button" class="btn btn-outline btn-sm"></button>
+        <div class="watch-topbar-right">
+          <span id="watchActivePill" class="meta-pill"></span>
+          <button id="addServerForEpBtn" type="button" class="btn btn-outline btn-sm"></button>
+        </div>
+      </div>
+
+      <div class="watch-grid">
+        <!-- Main Column: Real Video Player + Multi-Language Servers + Legal Platforms + Info -->
+        <div class="watch-main">
+
+          <!-- Real Video Player Container (HLS / MP4 / Official YouTube) -->
+          <div id="playerStage" class="player-stage">
+            <video id="nativeVideo" class="player-video hidden" controls playsinline crossorigin="anonymous"></video>
+            <iframe id="ytFrame" class="player-iframe hidden" title="OB ANIME Official Player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+            <!-- Empty / No Stream Configured Overlay -->
+            <div id="noStreamOverlay" class="no-stream-overlay hidden">
+              <div class="no-stream-card">
+                <p id="noStreamTitle" class="no-stream-title"></p>
+                <p id="noStreamDesc" class="no-stream-desc"></p>
+                <div id="noStreamActions" class="no-stream-actions"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HLS Quality Switcher Strip (shown when HLS multi-quality levels are active) -->
+          <div id="hlsBar" class="card-panel hls-bar hidden">
+            <span id="hlsQualityLabel" class="text-xs muted-text"></span>
+            <div id="hlsLevelsWrap" class="pill-row"></div>
+          </div>
+
+          <!-- Multi-Language & Dub/Sub Server Panel -->
+          <div class="card-panel server-panel">
+            <div class="server-controls-head">
+              <div class="control-group">
+                <span id="modeLabel" class="text-xs muted-text"></span>
+                <div class="seg-group">
+                  <button data-watchmode="sub" type="button" class="seg-btn watch-mode-btn active"></button>
+                  <button data-watchmode="dub" type="button" class="seg-btn watch-mode-btn"></button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span id="langLabel" class="text-xs muted-text"></span>
+                <div class="seg-group">
+                  <button data-watchlang="ar" type="button" class="seg-btn watch-lang-btn active">العربية</button>
+                  <button data-watchlang="en" type="button" class="seg-btn watch-lang-btn">English</button>
+                  <button data-watchlang="jp" type="button" class="seg-btn watch-lang-btn">日本語</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="server-list-head">
+              <span id="serversHeading" class="text-xs muted-text"></span>
+              <span id="serverCountInfo" class="text-xs muted-text"></span>
+            </div>
+
+            <div id="serversGrid" class="servers-grid"></div>
+          </div>
+
+          <!-- Official Legal Streaming Platforms (from MyAnimeList / AniList) -->
+          <div id="legalPlatformsCard" class="card-panel hidden">
+            <div class="server-list-head">
+              <span id="legalHeading" class="text-xs muted-text"></span>
+              <span id="legalHint" class="text-xs muted-text"></span>
+            </div>
+            <div id="legalLinksRow" class="pill-row"></div>
+          </div>
+
+          <!-- Anime Details Card -->
+          <div class="card-panel details-card">
+            <div class="details-head">
+              <div>
+                <div id="watchMetaRow" class="details-meta text-xs muted-text"></div>
+                <h2 id="watchTitle" class="details-title"></h2>
+                <p id="watchEpTitle" class="muted-text text-sm"></p>
+              </div>
+              <div class="details-actions">
+                <button id="prevEpBtn" type="button" class="btn btn-outline btn-sm"></button>
+                <button id="nextEpBtn" type="button" class="btn btn-primary btn-sm"></button>
+                <button id="watchSaveBtn" type="button" class="btn btn-outline btn-sm"></button>
+              </div>
+            </div>
+            <p id="watchSynopsis" class="details-synopsis"></p>
+            <div id="watchGenres" class="pill-row"></div>
+          </div>
+        </div>
+
+        <!-- Side Column: Real Episode List -->
+        <aside class="card-panel episodes-aside">
+          <div class="episodes-head">
+            <h3 id="episodesHeading" class="section-title-sm"></h3>
+            <span id="episodesCount" class="text-xs muted-text mono"></span>
+          </div>
+          <div id="episodesList" class="episodes-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ADMIN SERVER MANAGER ==================== -->
+    <section id="adminView" class="view-section hidden">
+      <div class="section-head">
+        <div>
+          <h2 id="adminTitle" class="section-title"></h2>
+          <p id="adminSub" class="muted-text text-xs"></p>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Add Licensed Server Form -->
+        <form id="adminServerForm" class="card-panel admin-form">
+          <h3 id="adminFormHeading" class="section-title-sm"></h3>
+
+          <div class="form-row-2">
+            <label class="field">
+              <span id="fMalIdLabel">MAL ID (معرّف الأنمي)</span>
+              <input id="fMalId" type="number" min="1" required placeholder="52991" />
+            </label>
+            <label class="field">
+              <span id="fEpLabel">رقم الحلقة</span>
+              <input id="fEp" type="number" min="1" value="1" required />
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label class="field">
+              <span id="fLangLabel">لغة السيرفر</span>
+              <select id="fLang">
+                <option value="ar">العربية (AR)</option>
+                <option value="en">English (EN)</option>
+                <option value="jp">日本語 (JP)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span id="fModeLabel">نوع العرض</span>
+              <select id="fMode">
+                <option value="sub">مترجم (Sub)</option>
+                <option value="dub">مدبلج (Dub)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label class="field">
+              <span id="fTypeLabel">نوع البث</span>
+              <select id="fType">
+                <option value="hls">HLS Adaptive (.m3u8)</option>
+                <option value="mp4">MP4 / WebM مباشر</option>
+                <option value="youtube">YouTube رسمي (رابط أو ID)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span id="fQualityLabel">أعلى جودة</span>
+              <select id="fQuality">
+                <option value="4K">4K (2160p)</option>
+                <option value="1080p" selected>1080p Full HD</option>
+                <option value="720p">720p HD</option>
+                <option value="480p">480p</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span id="fNameLabel">اسم السيرفر</span>
+            <input id="fName" type="text" required placeholder="مثال: سيرفر OB العربي السريع" />
+          </label>
+
+          <label class="field">
+            <span id="fUrlLabel">رابط البث (.m3u8 / .mp4 / رابط يوتيوب رسمي)</span>
+            <input id="fUrl" type="text" required placeholder="https://cdn.example.com/ep1/master.m3u8" dir="ltr" />
+          </label>
+
+          <div class="form-row-2">
+            <label class="field">
+              <span id="fSubUrlLabel">ملف الترجمة .vtt (اختياري)</span>
+              <input id="fSubUrl" type="url" placeholder="https://cdn.example.com/ep1/ar.vtt" dir="ltr" />
+            </label>
+            <label class="field">
+              <span id="fRegionLabel">المنطقة / CDN</span>
+              <input id="fRegion" type="text" value="Middle East CDN" />
+            </label>
+          </div>
+
+          <label id="fAdminKeyWrap" class="field hidden">
+            <span>Admin Key</span>
+            <input id="fAdminKey" type="password" placeholder="X-Admin-Key" dir="ltr" />
+          </label>
+
+          <div class="form-footer">
+            <button type="submit" id="adminSubmitBtn" class="btn btn-primary"></button>
+            <span id="adminFeedback" class="text-xs"></span>
+          </div>
+        </form>
+
+        <!-- Saved Servers List (SQLite) -->
+        <div class="card-panel admin-list-panel">
+          <div class="episodes-head">
+            <h3 id="adminListHeading" class="section-title-sm"></h3>
+            <span id="adminServerCount" class="text-xs muted-text mono">0</span>
+          </div>
+          <div id="adminServersList" class="admin-servers-list"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>OB ANIME</strong> • <span id="footerNote"></span></span>
+      <span class="mono text-xs">Jikan / AniList Live • HLS / MP4 • SQLite</span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
